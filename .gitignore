@@ -9,3 +9,4 @@ app/.next
 app/.vercel
 keys/
 *.keypair.json
+*.tsbuildinfo

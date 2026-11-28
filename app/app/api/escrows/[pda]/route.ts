@@ -8,17 +8,18 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // Public read: on-chain state (source of truth for money) + published criteria + AI reports.
-export async function GET(_req: Request, { params }: { params: { pda: string } }) {
+export async function GET(_req: Request, { params }: { params: Promise<{ pda: string }> }) {
   try {
-    if (!parsePubkey(params.pda)) return fail(400, "Bad escrow address");
-    const found = await fetchEscrow(params.pda);
+    const { pda } = await params;
+    if (!parsePubkey(pda)) return fail(400, "Bad escrow address");
+    const found = await fetchEscrow(pda);
     if (!found) return fail(404, "Escrow not found");
     const [meta, subs] = await Promise.all([
-      db().from("escrows").select("title, criteria").eq("escrow_pda", params.pda).maybeSingle(),
+      db().from("escrows").select("title, criteria").eq("escrow_pda", pda).maybeSingle(),
       db()
         .from("submissions")
         .select("id, url, evidence_hash, report, report_hash, passed, injection_detected, attest_sig, created_at")
-        .eq("escrow_pda", params.pda)
+        .eq("escrow_pda", pda)
         .order("created_at", { ascending: false })
         .limit(10),
     ]);

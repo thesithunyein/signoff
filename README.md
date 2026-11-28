@@ -107,7 +107,7 @@ Money and permissions live on-chain; text lives off-chain and is tied to the cha
 ```
 programs/signoff/src/lib.rs     Anchor program (6 instructions)
 tests/signoff.ts                Program tests (happy path, fail+retry, dispute, auth, refund)
-app/                            Next.js 14 app (deploy root for Vercel)
+app/                            Next.js 15 app (deploy root for Vercel)
   app/api/verify                Firecrawl → LLM → hash → attest
   app/api/release               Crank release after the window
   app/api/criteria, speak       ElevenLabs STT / TTS

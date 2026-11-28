@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import dynamic from "next/dynamic";
 import { PublicKey, SystemProgram } from "@solana/web3.js";
 import { ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID, getAssociatedTokenAddressSync } from "@solana/spl-token";
@@ -27,8 +28,9 @@ const STATUS_PILL: Record<EscrowStatus, [string, string]> = {
   refunded: ["pill-warn", "Refunded"],
 };
 
-export default function EscrowPage({ params }: { params: { pda: string } }) {
-  const { data, error, reload } = useEscrow(params.pda);
+export default function EscrowPage() {
+  const { pda } = useParams<{ pda: string }>();
+  const { data, error, reload } = useEscrow(pda);
   const { publicKey } = useWallet();
   const program = useClientProgram();
   const now = useNow();
@@ -68,7 +70,7 @@ export default function EscrowPage({ params }: { params: { pda: string } }) {
       const res = await fetch("/api/release", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ escrow: params.pda }),
+        body: JSON.stringify({ escrow: pda }),
       });
       if (res.ok) {
         const json = await res.json();
@@ -84,7 +86,7 @@ export default function EscrowPage({ params }: { params: { pda: string } }) {
       releasing.current = false;
     };
     void attempt(5);
-  }, [onchain, remaining, params.pda, reload]);
+  }, [onchain, remaining, pda, reload]);
 
   async function run(label: string, fn: () => Promise<string>) {
     setBusy(label);
@@ -100,7 +102,7 @@ export default function EscrowPage({ params }: { params: { pda: string } }) {
   }
 
   const accounts = () => {
-    const escrow = new PublicKey(params.pda);
+    const escrow = new PublicKey(pda);
     const mint = new PublicKey(onchain!.mint);
     const client = new PublicKey(onchain!.client);
     const freelancer = new PublicKey(onchain!.freelancer);
@@ -158,7 +160,7 @@ export default function EscrowPage({ params }: { params: { pda: string } }) {
       const res = await fetch("/api/speak", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ escrow: params.pda }),
+        body: JSON.stringify({ escrow: pda }),
       });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? "Voice failed");
       const url = URL.createObjectURL(await res.blob());
@@ -188,7 +190,7 @@ export default function EscrowPage({ params }: { params: { pda: string } }) {
   }
 
   const [pillCls, pillText] = STATUS_PILL[onchain.status];
-  const submitLink = typeof window !== "undefined" ? `${window.location.origin}/e/${params.pda}/submit` : "";
+  const submitLink = typeof window !== "undefined" ? `${window.location.origin}/e/${pda}/submit` : "";
 
   return (
     <main className="stack" style={{ gap: 20, paddingTop: 20 }}>
@@ -270,7 +272,7 @@ export default function EscrowPage({ params }: { params: { pda: string } }) {
             >
               {copied ? "Copied" : "Copy link"}
             </button>
-            <Link className="btn" href={`/e/${params.pda}/submit`}>Open</Link>
+            <Link className="btn" href={`/e/${pda}/submit`}>Open</Link>
           </div>
           {isClient && now >= onchain.deadline && (
             <button className="btn" disabled={!!busy || !program} onClick={refund}>
@@ -324,7 +326,7 @@ export default function EscrowPage({ params }: { params: { pda: string } }) {
           <Party label="Arbiter" addr={onchain.arbiter} />
         </div>
         <div className="row small">
-          <a href={explorerAddr(params.pda)} target="_blank" rel="noreferrer">Escrow account ↗</a>
+          <a href={explorerAddr(pda)} target="_blank" rel="noreferrer">Escrow account ↗</a>
           {latest?.attest_sig && (
             <a href={explorerTx(latest.attest_sig)} target="_blank" rel="noreferrer">Verdict transaction ↗</a>
           )}
