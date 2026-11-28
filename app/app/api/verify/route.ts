@@ -54,11 +54,13 @@ export async function POST(req: Request) {
       .limit(1)
       .maybeSingle();
 
+    const findings = [...new Set([...prescan(page.markdown), ...prescan(page.rawHtml)])];
+    const cachedReport = (cached.data as { report: Report } | null)?.report;
     let report: Report;
-    if (cached.data) {
-      report = (cached.data as { report: Report }).report;
+    if (cachedReport && findings.every((finding) => cachedReport.injection.prescan.includes(finding)) &&
+        findings.length === cachedReport.injection.prescan.length) {
+      report = cachedReport;
     } else {
-      const findings = prescan(page.markdown);
       const review = await reviewSubmission({ criteria, url: parsedUrl.toString(), markdown: page.markdown, prescanFindings: findings });
       const injection = review.injection_detected || findings.length > 0;
       report = {

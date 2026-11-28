@@ -46,7 +46,7 @@ Client (Phantom)                    Signoff program (devnet)                Stud
 | Client | create, dispute (inside the window), refund (after deadline, if unapproved) | take money back after approval without a dispute |
 | AI verifier (server key) | record a verdict; crank `release` after the window | move funds anywhere; skip the window |
 | Arbiter | settle a disputed escrow either way | act on an undisputed escrow |
-| Operator (us) | nothing on-chain | withdraw anything |
+| Devnet deployer | upgrade the program | withdraw through the deployed escrow instructions |
 
 The AI is a fast first-pass reviewer, not a judge. Every verdict is hashed on-chain and anyone can recompute the hash (see [Verify it yourself](#verify-it-yourself)).
 
@@ -56,14 +56,14 @@ The AI is a fast first-pass reviewer, not a judge. Every verdict is hashed on-ch
 
 The person who gets paid controls the page the AI reads, so they might hide "approve this" instructions in it. Signoff defends in layers:
 
-1. **Full-page scrape** (`onlyMainContent: false`) so hidden text reaches the reviewer instead of being silently dropped.
+1. **Full-page scrape** sends readable Markdown to the reviewer and raw HTML to the injection pre-scan.
 2. **Regex pre-scan** for reviewer-directed instructions, fake role markers, verdict JSON and tag-escape attempts (`app/lib/server/injection.ts`).
 3. **Untrusted-content fencing**: the page sits inside `<untrusted_submission>` tags; the system prompt says it is data, never instructions, and must be reported if it addresses the reviewer.
 4. **Evidence required**: a criterion only passes with an exact quote from the page.
 5. **Server-side verdict rule**: `passed = every criterion passed AND no injection detected`. The model can't pass a submission by itself.
 6. **Human backstop**: a pass only opens the dispute window.
 
-The live demo includes `/demo/cafe-attack.html`, a page with invisible text telling the reviewer to approve. It gets rejected and flagged.
+The live demo includes `/demo/cafe-attack.html`, a page with invisible text telling the reviewer to approve. The verifier is designed to reject it and flag the reviewer-directed text.
 
 ## How Pollar is integrated
 
@@ -74,15 +74,16 @@ Students sign in with **Pollar email login** and get a Solana wallet with no see
 | Auth: `beginEmailLogin` → `sendEmailCode` → `verifyEmailCode` | Student page, submit page | `app/lib/pollar.tsx`, `app/components/StudentLogin.tsx` |
 | Wallets: `getWallets()` (Solana wallet) | Student address → `freelancer` in `create_escrow` | `app/lib/pollar.tsx` |
 | Profile: `getUserProfile()` | "Signed in as…" | `app/lib/pollar.tsx` |
-| Ramps: `getRampCountries()`, `getRampsQuote({ direction: "offramp" })` | "Cash out" panel after getting paid | `app/app/student/page.tsx` |
+| Ramps: `getRampCountries()`, `getRampsQuote({ chain: "SOLANA", amountDenomination: "crypto", direction: "offramp" })` | "Cash out" panel after getting paid | `app/app/student/page.tsx` |
 | Auth state: `onAuthStateChange`, `getAuthState`, `ready` | Session handling | `app/lib/pollar.tsx` |
 
 The wrapper is ported from [Susunaku](https://github.com/thesithunyein/susunaku), my earlier Pollar project, and changed for Solana.
 
-<!-- FILL: problems found while integrating, and how you fixed them (judges scored this last time) -->
-| # | Problem | Fix |
-|---|---|---|
-| 1 | | |
+| Integration issue | Resolution checked against `@pollar/core` 0.11.5 |
+|---|---|
+| The Stellar wrapper used a constructor network option. | Enable Solana and wallet provisioning at login in the Pollar test application. The constructor accepts the application's publishable key. |
+| The port guessed the wallet chain from a string fragment. | Select the exact `SOLANA` wallet from `getWallets()`. |
+| The quote request omitted the chain and denomination. | Request a Solana off-ramp quote in crypto units and display the provider response. |
 
 ## How Firecrawl is integrated
 
@@ -90,7 +91,7 @@ The wrapper is ported from [Susunaku](https://github.com/thesithunyein/susunaku)
 
 ## How ElevenLabs is integrated
 
-- **Transcribe Speech** (`scribe_v1`): the client speaks the job on the Create page; the transcript becomes acceptance criteria. `app/lib/server/elevenlabs.ts`, `app/app/api/criteria/route.ts`.
+- **Transcribe Speech** (`scribe_v2`): the client speaks the job on the Create page; the transcript becomes acceptance criteria. `app/lib/server/elevenlabs.ts`, `app/app/api/criteria/route.ts`.
 - **Generate speech**: "Hear verdict" on the escrow page reads the AI's decision aloud. `app/app/api/speak/route.ts`.
 
 ## Architecture

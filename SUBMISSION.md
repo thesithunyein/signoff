@@ -41,7 +41,7 @@ student ATA  0.000000 → 25.000000
 
 ### 2 · SDK integration quality
 Pollar: email OTP auth, Solana wallet from `getWallets()`, profile, ramp corridors and live off-ramp quotes. See README → "How Pollar is integrated".
-<!-- FILL: table of real integration problems you hit and how you fixed them -->
+See the README integration table for the installed SDK's network configuration, wallet selection, and Solana quote parameters.
 
 ### 3 · Proof of real usage
 <!-- FILL: a second real person, their own email login, paid once. Escrow + tx links. -->

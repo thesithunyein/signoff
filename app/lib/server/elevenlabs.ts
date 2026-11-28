@@ -10,7 +10,7 @@ const key = () => {
 /** Speech-to-text ("Transcribe Speech" path). */
 export async function transcribe(audio: Blob): Promise<string> {
   const form = new FormData();
-  form.append("model_id", "scribe_v1");
+  form.append("model_id", "scribe_v2");
   form.append("file", audio, "brief.webm");
   const res = await fetch(`${BASE}/speech-to-text`, {
     method: "POST",

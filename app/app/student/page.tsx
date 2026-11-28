@@ -45,11 +45,12 @@ export default function StudentPage() {
 
   async function quote() {
     const c = corridors?.list[pick];
-    if (!c?.currency) return;
+    const amount = Number(balance) / 1e6;
+    if (!c?.currency || amount <= 0) return;
     setQuoteErr(null);
     setQuotes(null);
     try {
-      setQuotes(await quoteOfframp({ country: c.code, currency: c.currency, amount: Math.max(1, Number(balance ?? 0) / 1e6) }));
+      setQuotes(await quoteOfframp({ country: c.code, currency: c.currency, amount }));
     } catch (e) {
       setQuoteErr(e instanceof Error ? e.message : "Quote failed");
     }
@@ -88,7 +89,8 @@ export default function StudentPage() {
           </section>
 
           <section className="card stack">
-            <h3>Cash out (Pollar ramps)</h3>
+            <h3>Cash-out quotes</h3>
+            <p className="small muted">Live Pollar quotes for Solana USDC. The demo uses test tokens.</p>
             {corridors?.note && <div className="note note-warn small">{corridors.note}</div>}
             <div className="row">
               <select
@@ -100,7 +102,7 @@ export default function StudentPage() {
                   <option key={c.code} value={i}>{c.code} · {c.currency ?? "?"}</option>
                 ))}
               </select>
-              <button className="btn" onClick={quote} disabled={!corridors}>Get live quote</button>
+              <button className="btn" onClick={quote} disabled={!corridors?.list[pick]?.currency || Number(balance) <= 0}>Get live quote</button>
             </div>
             {quoteErr && <div className="note note-bad small">{quoteErr}</div>}
             {quotes && quotes.length === 0 && <div className="small muted">No provider quoted this corridor right now.</div>}
