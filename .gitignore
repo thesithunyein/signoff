@@ -1,13 +1,10 @@
 .anchor
-target/*
-!target/idl
-!target/types
+target/
 **/node_modules
 .DS_Store
 test-ledger
-.env
-.env.local
-app/.env.local
+.env*
+!.env.example
 app/.next
 app/.vercel
 keys/

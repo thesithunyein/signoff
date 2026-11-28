@@ -147,6 +147,8 @@ cp .env.example .env.local   # paste values from step 2 + API keys
 npm run dev
 ```
 
+If Node's devnet RPC requests time out on WSL Ubuntu while `curl -4` works, check whether the IPv6 DNS lookup is stalling. On Ubuntu with glibc 2.36 or newer, prefix the Node command with `RES_OPTIONS=no-aaaa` to use IPv4 DNS for that process. This applies to the setup and verification scripts and can also be used with `npm run dev` when running the server in WSL.
+
 Environment variables are listed in `app/.env.example`. `VERIFIER_SECRET_KEY`, `SUPABASE_SERVICE_ROLE_KEY` and API keys are server-only and must never use the `NEXT_PUBLIC_` prefix.
 
 ## Verify it yourself
