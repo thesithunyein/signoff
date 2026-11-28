@@ -117,11 +117,12 @@ describe("signoff", () => {
   const expectError = async (p: Promise<unknown>, code: string) => {
     try {
       await p;
-      assert.fail(`expected ${code}`);
     } catch (e: any) {
       const msg = String(e?.error?.errorCode?.code ?? e?.message ?? e);
       assert.include(msg, code);
+      return;
     }
+    assert.fail(`expected ${code}`);
   };
 
   before(async () => {

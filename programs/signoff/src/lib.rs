@@ -18,7 +18,7 @@ use anchor_spl::token_interface::{
 };
 
 // Replaced by `anchor keys sync` after the first `anchor build`.
-declare_id!("11111111111111111111111111111111");
+declare_id!("8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB");
 
 /// Upper bound on the dispute window so a typo can't lock funds for years.
 pub const MAX_DISPUTE_WINDOW_SECS: i64 = 30 * 24 * 60 * 60;
@@ -383,7 +383,7 @@ pub struct Resolve<'info> {
         has_one = freelancer @ SignoffError::InvalidParty,
         has_one = client @ SignoffError::InvalidParty,
     )]
-    pub escrow: Account<'info, Escrow>,
+    pub escrow: Box<Account<'info, Escrow>>,
     /// CHECK: checked against escrow.freelancer by has_one.
     pub freelancer: UncheckedAccount<'info>,
     /// CHECK: checked against escrow.client by has_one; receives vault rent.
@@ -396,7 +396,7 @@ pub struct Resolve<'info> {
         associated_token::authority = escrow,
         associated_token::token_program = token_program,
     )]
-    pub vault: InterfaceAccount<'info, TokenAccount>,
+    pub vault: Box<InterfaceAccount<'info, TokenAccount>>,
     #[account(
         init_if_needed,
         payer = arbiter,
@@ -404,7 +404,7 @@ pub struct Resolve<'info> {
         associated_token::authority = freelancer,
         associated_token::token_program = token_program,
     )]
-    pub freelancer_token: InterfaceAccount<'info, TokenAccount>,
+    pub freelancer_token: Box<InterfaceAccount<'info, TokenAccount>>,
     #[account(
         init_if_needed,
         payer = arbiter,
@@ -412,7 +412,7 @@ pub struct Resolve<'info> {
         associated_token::authority = client,
         associated_token::token_program = token_program,
     )]
-    pub client_token: InterfaceAccount<'info, TokenAccount>,
+    pub client_token: Box<InterfaceAccount<'info, TokenAccount>>,
     pub token_program: Interface<'info, TokenInterface>,
     pub associated_token_program: Program<'info, AssociatedToken>,
     pub system_program: Program<'info, System>,

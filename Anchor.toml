@@ -4,12 +4,11 @@
 resolution = true
 skip-lint = false
 
-# `anchor keys sync` fills these in after the first build.
-[programs.localnet]
-signoff = "11111111111111111111111111111111"
-
 [programs.devnet]
-signoff = "11111111111111111111111111111111"
+signoff = "8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB"
+
+[programs.localnet]
+signoff = "8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB"
 
 [registry]
 url = "https://api.apr.dev"
@@ -17,6 +16,9 @@ url = "https://api.apr.dev"
 [provider]
 cluster = "Localnet"
 wallet = "~/.config/solana/id.json"
+
+[test]
+startup_wait = 30000
 
 [scripts]
 test = "npx ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"

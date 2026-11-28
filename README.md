@@ -8,8 +8,8 @@ Signoff is a USDC escrow on Solana for student freelancers. The client locks pay
 |---|---|
 | **Live demo** | <!-- FILL --> https://signoff-….vercel.app |
 | **Demo video** | <!-- FILL --> |
-| **Program ID (devnet)** | <!-- FILL after `anchor deploy` --> `…` |
-| **Explorer** | <!-- FILL --> https://explorer.solana.com/address/…?cluster=devnet |
+| **Program ID (devnet)** | `8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB` |
+| **Explorer** | [Signoff program](https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet) |
 
 Built for the Dev3pack Global Hackathon (Nov 27–29, 2026). Tracks: Best App Overall · Best Agentic App · Pollar · Firecrawl · ElevenLabs.
 
@@ -121,7 +121,7 @@ supabase/schema.sql             Tables (RLS on, no public policies)
 
 ## Setup
 
-Requirements: Rust, Solana CLI, Anchor CLI 0.30.x, Node 20+, a devnet wallet with ~5 SOL ([faucet.solana.com](https://faucet.solana.com)). WSL2 on Windows.
+Requirements: Rustup (the repository pins the Anchor IDL toolchain), Solana CLI 2.1.21, Anchor CLI 0.30.1, Node 20+, a devnet wallet with ~5 SOL ([faucet.solana.com](https://faucet.solana.com)). WSL2 on Windows.
 
 ```bash
 git clone https://github.com/thesithunyein/signoff && cd signoff
