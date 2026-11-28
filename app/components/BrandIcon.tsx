@@ -17,8 +17,8 @@ export function BrandIcon({ slug, glyph, name }: { slug: string; glyph: string; 
         <img
           src={`/brands/${slug}.svg`}
           alt={name}
-          width={20}
-          height={20}
+          width={32}
+          height={32}
           onLoad={() => setOk(true)}
           onError={() => setFailed(true)}
           style={{ display: ok ? "block" : "none" }}
