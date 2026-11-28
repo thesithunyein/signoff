@@ -33,7 +33,7 @@ const FAQ: { q: string; a: string }[] = [
 
 export default function Home() {
   return (
-    <main className="stack" style={{ gap: 112 }}>
+    <main className="stack" style={{ gap: 96 }}>
       <section className="hero">
         <div>
           <span className="pill pill-accent">Live on Solana devnet · USDC escrow</span>
@@ -78,6 +78,29 @@ export default function Home() {
             </div>
             <div className="fc-bar"><i /></div>
           </div>
+        </div>
+      </section>
+
+      <section className="built-with" aria-label="Built with">
+        <span className="eyebrow">Built with</span>
+        <div className="bw-row">
+          {[
+            ["◎", "Solana", "Escrow program"],
+            ["$", "USDC", "Settlement"],
+            ["⚓", "Anchor", "Program framework"],
+            ["@", "Pollar", "Email wallets"],
+            ["⌁", "Firecrawl", "Page evidence"],
+            ["◉", "ElevenLabs", "Voice"],
+            ["▤", "Supabase", "Reports"],
+          ].map(([icon, name, role]) => (
+            <div className="bw-item" key={name}>
+              <span className="bw-icon" aria-hidden>{icon}</span>
+              <div>
+                <b>{name}</b>
+                <span>{role}</span>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
