@@ -6,21 +6,31 @@ const FREE_OPENROUTER_MODEL = "openrouter/free";
 async function complete(system: string, user: string, maxTokens: number): Promise<{ text: string; model: string }> {
   const freeKey = process.env.OPENROUTER_API_KEY;
   if (freeKey) {
-    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${freeKey}`, "content-type": "application/json" },
-      body: JSON.stringify({
-        model: FREE_OPENROUTER_MODEL,
-        max_tokens: maxTokens,
-        response_format: { type: "json_object" },
-        messages: [{ role: "system", content: system }, { role: "user", content: user }],
-      }),
-    });
-    if (!res.ok) throw new Error(`OpenRouter free inference failed (HTTP ${res.status})`);
-    const json = await res.json();
-    const text = json.choices?.[0]?.message?.content;
-    if (typeof text !== "string" || !text.trim()) throw new Error("OpenRouter returned an empty response");
-    return { text, model: typeof json.model === "string" ? json.model : FREE_OPENROUTER_MODEL };
+    // The free router picks a different free model per call; some return an
+    // empty body or are rate-limited. Retry those transient failures only.
+    let lastError = "OpenRouter returned an empty response";
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${freeKey}`, "content-type": "application/json" },
+        body: JSON.stringify({
+          model: FREE_OPENROUTER_MODEL,
+          max_tokens: maxTokens,
+          response_format: { type: "json_object" },
+          messages: [{ role: "system", content: system }, { role: "user", content: user }],
+        }),
+      });
+      if (!res.ok) {
+        lastError = `OpenRouter free inference failed (HTTP ${res.status})`;
+        if (res.status === 429 || res.status >= 500) continue;
+        throw new Error(lastError);
+      }
+      const json = await res.json().catch(() => null);
+      const text = json?.choices?.[0]?.message?.content;
+      if (typeof text !== "string" || !text.trim()) continue;
+      return { text, model: typeof json.model === "string" ? json.model : FREE_OPENROUTER_MODEL };
+    }
+    throw new Error(lastError);
   }
 
   const key = process.env.ANTHROPIC_API_KEY;
@@ -61,8 +71,9 @@ function parseJson<T>(text: string): T {
 export async function briefToCriteria(brief: string): Promise<Criteria> {
   const out = await complete(
     `You turn a client's job brief for a web deliverable into acceptance criteria that a reviewer can check by reading the delivered web page.
-Return ONLY JSON: {"title": string (max 60 chars), "items": string[] (3 to 6 items)}.
-Each item must be concrete and checkable from the page content (e.g. "Page has a pricing section with at least 2 plans"). No vague items like "looks good".`,
+Return ONLY JSON: {"title": string (max 60 chars), "items": string[] (1 to 6 items)}.
+Write one item per requirement the brief states. Never add requirements the brief does not ask for, and never invent specific counts, formats or wording the client did not give.
+Each item must be concrete and checkable from the page's visible text (e.g. "Page has a pricing section listing plans with prices"). The reviewer reads the page as text, so don't require specific HTML elements, colours or layout. No vague items like "looks good".`,
     `Brief:\n${brief.slice(0, 4000)}`,
     800
   );
