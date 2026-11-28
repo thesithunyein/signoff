@@ -57,7 +57,7 @@ export async function POST(req: Request) {
     const findings = [...new Set([...prescan(page.markdown), ...prescan(page.rawHtml)])];
     const cachedReport = (cached.data as { report: Report } | null)?.report;
     let report: Report;
-    if (cachedReport && findings.every((finding) => cachedReport.injection.prescan.includes(finding)) &&
+    if (cachedReport?.evidence_markdown === page.markdown && findings.every((finding) => cachedReport.injection.prescan.includes(finding)) &&
         findings.length === cachedReport.injection.prescan.length) {
       report = cachedReport;
     } else {
@@ -68,6 +68,7 @@ export async function POST(req: Request) {
         url: parsedUrl.toString(),
         model: MODEL(),
         reviewed_at: new Date().toISOString(),
+        evidence_markdown: page.markdown,
         criteria: review.criteria,
         injection: { detected: injection, prescan: findings, notes: review.injection_notes },
         // Server rule, not the model's: every criterion passes AND no injection attempt.

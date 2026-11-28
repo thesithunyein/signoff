@@ -18,6 +18,7 @@ export interface Report {
   url: string;
   model: string;
   reviewed_at: string;
+  evidence_markdown?: string;
   criteria: CriterionResult[];
   injection: { detected: boolean; prescan: string[]; notes: string };
   passed: boolean;

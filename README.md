@@ -10,6 +10,7 @@ Signoff is a USDC escrow on Solana for student freelancers. The client locks pay
 | **Demo video** | <!-- FILL --> |
 | **Program ID (devnet)** | `8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB` |
 | **Explorer** | [Signoff program](https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet) |
+| **Deployment** | [Deployment transaction](https://explorer.solana.com/tx/3st4mUUkv9ERVD6f3wQXFyEf4HCTWBvE1tFLvEUkffixVJwZ3dynUsxk6JDks8f9stt1qxs2GCbXzJhwMqTSYCg4?cluster=devnet) |
 
 Built for the Dev3pack Global Hackathon (Nov 27–29, 2026). Tracks: Best App Overall · Best Agentic App · Pollar · Firecrawl · ElevenLabs.
 
@@ -158,7 +159,7 @@ Environment variables are listed in `app/.env.example`. `VERIFIER_SECRET_KEY`, `
 node scripts/verify-escrow.mjs <ESCROW_ADDRESS> <APP_URL>
 ```
 
-Reads the escrow account straight from devnet, fetches the published criteria and AI report, recomputes both hashes, and checks the payout landed. **Exits non-zero unless everything matches.** The escrow page does the same check in your browser.
+Reads the escrow account straight from devnet, fetches the published criteria, report, and stored scrape, recomputes their hashes, and confirms the vault transfer to the named student. **Exits non-zero unless everything matches.** The escrow page checks the criteria and report hashes in your browser.
 
 ## What is real, and what is not
 
