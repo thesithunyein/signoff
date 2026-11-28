@@ -3,9 +3,12 @@ import Link from "next/link";
 import "./globals.css";
 import { Providers } from "./providers";
 
+const PROGRAM_ID = "8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB";
+
 export const metadata: Metadata = {
   title: "Signoff · AI checks the work. Solana pays the student.",
-  description: "USDC escrow for student freelancers. An AI reviewer checks the delivered work, the verdict is hashed on-chain, and the program releases payment after a dispute window.",
+  description:
+    "USDC escrow for student freelancers. An AI reviewer checks the delivered work, the verdict is hashed on-chain, and the program releases payment after a dispute window.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -21,17 +24,49 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 Signoff
               </Link>
               <div className="nav-links">
-                <Link href="/create">Hire a student</Link>
+                <Link className="nav-hide-sm" href="/#how">How it works</Link>
+                <Link className="nav-hide-sm" href="/docs">Docs</Link>
+                <Link className="nav-hide-sm" href="/#faq">FAQ</Link>
                 <Link href="/student">I&apos;m a student</Link>
+                <Link className="btn btn-primary" href="/create">Hire a student</Link>
               </div>
             </div>
           </nav>
           <div className="wrap">
             {children}
             <footer className="footer">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo-256.png" alt="" width={22} height={22} />
-              Devnet demo · The program holds the money, not us · Built for the Dev3pack Global Hackathon
+              <div className="footer-grid">
+                <div className="stack" style={{ gap: 12 }}>
+                  <div className="footer-brand">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/logo-256.png" alt="" width={26} height={26} />
+                    Signoff
+                  </div>
+                  <p style={{ maxWidth: 340 }}>
+                    USDC escrow for student freelancers. AI checks the work, the program holds the money, and humans can
+                    always overrule.
+                  </p>
+                </div>
+                <div>
+                  <h4>Product</h4>
+                  <Link href="/create">Hire a student</Link>
+                  <Link href="/student">I&apos;m a student</Link>
+                  <Link href="/#how">How it works</Link>
+                  <Link href="/#faq">FAQ</Link>
+                </div>
+                <div>
+                  <h4>Resources</h4>
+                  <Link href="/docs">Docs</Link>
+                  <a href="https://github.com/thesithunyein/signoff" target="_blank" rel="noreferrer">GitHub</a>
+                  <a href={`https://explorer.solana.com/address/${PROGRAM_ID}?cluster=devnet`} target="_blank" rel="noreferrer">
+                    Program on Solana Explorer
+                  </a>
+                </div>
+              </div>
+              <div className="footer-bottom">
+                <span>Running on Solana devnet with test USDC.</span>
+                <span>Built for the Dev3pack Global Hackathon · MIT licence</span>
+              </div>
             </footer>
           </div>
         </Providers>
