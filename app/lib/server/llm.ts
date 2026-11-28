@@ -1,12 +1,31 @@
 import "server-only";
 import type { Criteria, CriterionResult } from "../types";
 
-export const MODEL = () => process.env.LLM_MODEL || "claude-sonnet-5-5";
+const FREE_OPENROUTER_MODEL = "openrouter/free";
 
-async function complete(system: string, user: string, maxTokens = 2000): Promise<string> {
+async function complete(system: string, user: string, maxTokens: number): Promise<{ text: string; model: string }> {
+  const freeKey = process.env.OPENROUTER_API_KEY;
+  if (freeKey) {
+    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${freeKey}`, "content-type": "application/json" },
+      body: JSON.stringify({
+        model: FREE_OPENROUTER_MODEL,
+        max_tokens: maxTokens,
+        response_format: { type: "json_object" },
+        messages: [{ role: "system", content: system }, { role: "user", content: user }],
+      }),
+    });
+    if (!res.ok) throw new Error(`OpenRouter free inference failed (HTTP ${res.status})`);
+    const json = await res.json();
+    const text = json.choices?.[0]?.message?.content;
+    if (typeof text !== "string" || !text.trim()) throw new Error("OpenRouter returned an empty response");
+    return { text, model: typeof json.model === "string" ? json.model : FREE_OPENROUTER_MODEL };
+  }
+
   const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) throw new Error("ANTHROPIC_API_KEY is not set");
-  const model = MODEL();
+  if (!key) throw new Error("Set OPENROUTER_API_KEY for free inference or ANTHROPIC_API_KEY for Claude");
+  const model = process.env.LLM_MODEL || "claude-sonnet-5-5";
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: {
@@ -24,10 +43,11 @@ async function complete(system: string, user: string, maxTokens = 2000): Promise
   });
   const json = await res.json().catch(() => null);
   if (!res.ok) throw new Error(`LLM failed (${res.status}): ${JSON.stringify(json?.error ?? json)}`);
-  return (json.content ?? [])
+  const text = (json.content ?? [])
     .filter((b: { type: string }) => b.type === "text")
     .map((b: { text: string }) => b.text)
     .join("");
+  return { text, model: typeof json.model === "string" ? json.model : model };
 }
 
 function parseJson<T>(text: string): T {
@@ -46,13 +66,14 @@ Each item must be concrete and checkable from the page content (e.g. "Page has a
     `Brief:\n${brief.slice(0, 4000)}`,
     800
   );
-  const parsed = parseJson<Criteria>(out);
+  const parsed = parseJson<Criteria>(out.text);
   const items = (parsed.items ?? []).map((s) => String(s).trim()).filter(Boolean).slice(0, 6);
   if (items.length === 0) throw new Error("No criteria produced");
   return { title: String(parsed.title ?? "Untitled job").slice(0, 60), items };
 }
 
 export interface ReviewResult {
+  model: string;
   criteria: CriterionResult[];
   injection_detected: boolean;
   injection_notes: string;
@@ -89,7 +110,8 @@ Automated pre-scan findings: ${args.prescanFindings.length ? args.prescanFinding
 ${args.markdown.slice(0, 60000)}
 </untrusted_submission>`;
 
-  const parsed = parseJson<ReviewResult>(await complete(system, user, 3000));
+  const result = await complete(system, user, 3000);
+  const parsed = parseJson<Omit<ReviewResult, "model">>(result.text);
   // Re-key results to our criteria so the model can't add, drop or rename items.
   const criteria: CriterionResult[] = args.criteria.items.map((text, i) => {
     const r = parsed.criteria?.find((c) => Number(c.id) === i + 1);
@@ -102,6 +124,7 @@ ${args.markdown.slice(0, 60000)}
     };
   });
   return {
+    model: result.model,
     criteria,
     injection_detected: Boolean(parsed.injection_detected),
     injection_notes: String(parsed.injection_notes ?? "").slice(0, 500),

@@ -3,7 +3,7 @@ import { fetchEscrow, verifierKeypair } from "@/lib/server/solana";
 import { db } from "@/lib/server/supabase";
 import { scrape } from "@/lib/server/firecrawl";
 import { prescan } from "@/lib/server/injection";
-import { MODEL, reviewSubmission } from "@/lib/server/llm";
+import { reviewSubmission } from "@/lib/server/llm";
 import { hashJson, hexToBytes, sha256Hex } from "@/lib/hash";
 import { errMessage, fail, parsePubkey } from "@/lib/server/http";
 import type { Criteria, Report } from "@/lib/types";
@@ -66,7 +66,7 @@ export async function POST(req: Request) {
       report = {
         version: 1,
         url: parsedUrl.toString(),
-        model: MODEL(),
+        model: review.model,
         reviewed_at: new Date().toISOString(),
         evidence_markdown: page.markdown,
         criteria: review.criteria,
