@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandIcon } from "@/components/BrandIcon";
 
 const FAQ: { q: string; a: string }[] = [
   {
@@ -85,16 +86,16 @@ export default function Home() {
         <span className="eyebrow">Built with</span>
         <div className="bw-row">
           {[
-            ["◎", "Solana", "Escrow program"],
-            ["$", "USDC", "Settlement"],
-            ["⚓", "Anchor", "Program framework"],
-            ["@", "Pollar", "Email wallets"],
-            ["⌁", "Firecrawl", "Page evidence"],
-            ["◉", "ElevenLabs", "Voice"],
-            ["▤", "Supabase", "Reports"],
-          ].map(([icon, name, role]) => (
+            ["solana", "◎", "Solana", "Escrow program"],
+            ["usdc", "$", "USDC", "Settlement"],
+            ["anchor", "A", "Anchor", "Program framework"],
+            ["pollar", "@", "Pollar", "Email wallets"],
+            ["firecrawl", "F", "Firecrawl", "Page evidence"],
+            ["elevenlabs", "◉", "ElevenLabs", "Voice"],
+            ["supabase", "▤", "Supabase", "Reports"],
+          ].map(([slug, glyph, name, role]) => (
             <div className="bw-item" key={name}>
-              <span className="bw-icon" aria-hidden>{icon}</span>
+              <BrandIcon slug={slug} glyph={glyph} name={name} />
               <div>
                 <b>{name}</b>
                 <span>{role}</span>
