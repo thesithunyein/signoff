@@ -1,0 +1,23 @@
+{
+  "name": "signoff-program",
+  "private": true,
+  "scripts": {
+    "sync-idl": "mkdir -p app/lib/idl && cp target/idl/signoff.json app/lib/idl/signoff.json && cp target/types/signoff.ts app/lib/idl/signoff.ts",
+    "setup:devnet": "node scripts/setup-devnet.mjs",
+    "verify:escrow": "node scripts/verify-escrow.mjs"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.30.1",
+    "@solana/spl-token": "^0.4.8",
+    "@solana/web3.js": "^1.95.3"
+  },
+  "devDependencies": {
+    "@types/bn.js": "^5.1.6",
+    "@types/chai": "^4.3.19",
+    "@types/mocha": "^10.0.8",
+    "chai": "^4.5.0",
+    "mocha": "^10.7.3",
+    "ts-mocha": "^10.0.0",
+    "typescript": "^5.6.2"
+  }
+}

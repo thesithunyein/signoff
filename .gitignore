@@ -1,0 +1,14 @@
+.anchor
+target/*
+!target/idl
+!target/types
+**/node_modules
+.DS_Store
+test-ledger
+.env
+.env.local
+app/.env.local
+app/.next
+app/.vercel
+keys/
+*.keypair.json
