@@ -67,8 +67,6 @@ export default function Home() {
           <img className="scene-logo" src="/logo-256.png" alt="" width={190} height={190} />
           <i className="sparkle s1" />
           <i className="sparkle s2" />
-          <i className="sparkle s3" />
-          <i className="sparkle s4" />
           <div className="float-card">
             <div className="fc-row"><span>Escrow · campus café site</span><span className="mono">devnet</span></div>
             <div className="fc-amount">25.00 USDC</div>
