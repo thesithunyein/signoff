@@ -23,7 +23,7 @@
 <p align="center">
   <a href="https://signoff.sithunyein.com">Live app</a> ·
   <a href="https://signoff.sithunyein.com/docs">Docs</a> ·
-  <a href="#demo">Demo video</a> ·
+  <a href="https://youtu.be/7gkuDSAkQbw">Demo video</a> ·
   <a href="https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet">Program on Explorer</a>
 </p>
 
@@ -77,7 +77,7 @@ Students sign in with **email** through Pollar. They get a Solana wallet automat
 | | |
 |---|---|
 | **Live app** | https://signoff.sithunyein.com |
-| **Demo video** | <!-- FILL: link to the 1:30 video --> |
+| **Demo video** | [Watch on YouTube](https://youtu.be/7gkuDSAkQbw) |
 | **Program ID (devnet)** | [`8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB`](https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet) |
 | **Deployment** | [Deployment transaction](https://explorer.solana.com/tx/3st4mUUkv9ERVD6f3wQXFyEf4HCTWBvE1tFLvEUkffixVJwZ3dynUsxk6JDks8f9stt1qxs2GCbXzJhwMqTSYCg4?cluster=devnet) |
 | **Verified run** | [Escrow `D6iZ…JvJj`](https://signoff.sithunyein.com/e/D6iZsn3TxNX4hgNqCsxV72xd7xHaHUkdo5j2FeE8JvJj): 25 USDC paid on devnet to a student who signed in with a university email ([wallet](https://explorer.solana.com/address/4ojQGUmehPeLt6sqDc4KecJLcNHhDPPSHtzCkXPzxhUz?cluster=devnet), [release tx](https://explorer.solana.com/tx/5JZ3x6N6ndwFdFpyrCYrfFExwRvuQUYFFcZDaEPBPamJYAUognzzGQByEMVsWy1Ca9HJzm2o9Aj5fJShohkfLh1p?cluster=devnet)). `verify:escrow` passes all five checks. |

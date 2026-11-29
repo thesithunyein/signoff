@@ -1,6 +1,6 @@
 # Signoff — escrow where AI checks the work and code holds the money
 
-**Live:** https://signoff.sithunyein.com · **Code:** https://github.com/thesithunyein/signoff · **Video (1:30):** <!-- FILL -->
+**Live:** https://signoff.sithunyein.com · **Code:** https://github.com/thesithunyein/signoff · **Video:** https://youtu.be/7gkuDSAkQbw
 **Built on:** Solana (Anchor program, devnet) · Pollar (`@pollar/core`) · Firecrawl · ElevenLabs · Supabase
 **Program ID (devnet):** [`8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB`](https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet)
 **Deployment:** [Deployment transaction](https://explorer.solana.com/tx/3st4mUUkv9ERVD6f3wQXFyEf4HCTWBvE1tFLvEUkffixVJwZ3dynUsxk6JDks8f9stt1qxs2GCbXzJhwMqTSYCg4?cluster=devnet)
