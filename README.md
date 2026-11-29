@@ -1,12 +1,22 @@
-# Signoff
+<p align="center">
+  <img src="app/public/logo-512.png" alt="Signoff logo" width="120" />
+</p>
 
-**AI checks the work. Solana pays the student.**
+<h1 align="center">Signoff</h1>
+
+<p align="center"><strong>AI checks the work. Solana pays the student.</strong></p>
+
+<p align="center">
+  <a href="https://signoff-chi.vercel.app">Live app</a> ·
+  <a href="https://signoff-chi.vercel.app/docs">Docs</a> ·
+  <a href="https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet">Program on Explorer</a>
+</p>
 
 Signoff is a USDC escrow on Solana for student freelancers. The client locks payment against acceptance criteria. When the student submits their work, an AI agent checks it using Firecrawl and records its verdict hash on-chain. That opens a dispute window, and the funds release automatically once it closes. Students sign in to Pollar with their email, without needing a wallet or gas.
 
 | | |
 |---|---|
-| **Live demo** | <!-- FILL --> https://signoff-….vercel.app |
+| **Live demo** | https://signoff-chi.vercel.app |
 | **Demo video** | <!-- FILL --> |
 | **Program ID (devnet)** | `8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB` |
 | **Explorer** | [Signoff program](https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet) |
