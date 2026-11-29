@@ -81,7 +81,7 @@ Students sign in with **email** through Pollar. They get a Solana wallet automat
 | **Program ID (devnet)** | [`8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB`](https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet) |
 | **Deployment** | [Deployment transaction](https://explorer.solana.com/tx/3st4mUUkv9ERVD6f3wQXFyEf4HCTWBvE1tFLvEUkffixVJwZ3dynUsxk6JDks8f9stt1qxs2GCbXzJhwMqTSYCg4?cluster=devnet) |
 | **Verified run** | [Escrow `D6iZ…JvJj`](https://signoff.sithunyein.com/e/D6iZsn3TxNX4hgNqCsxV72xd7xHaHUkdo5j2FeE8JvJj): 25 USDC paid on devnet to a student who signed in with a university email ([wallet](https://explorer.solana.com/address/4ojQGUmehPeLt6sqDc4KecJLcNHhDPPSHtzCkXPzxhUz?cluster=devnet), [release tx](https://explorer.solana.com/tx/5JZ3x6N6ndwFdFpyrCYrfFExwRvuQUYFFcZDaEPBPamJYAUognzzGQByEMVsWy1Ca9HJzm2o9Aj5fJShohkfLh1p?cluster=devnet)). `verify:escrow` passes all five checks. |
-| **Live cash-out quote** | Sign in on [I'm a student](https://signoff.sithunyein.com/student): 25 USDC → 24.40 USD by US bank transfer through Pollar Ramps v3 |
+| **Live cash-out quote** | Sign in on [I'm a student](https://signoff.sithunyein.com/student): 50 USDC → 48.90 USD by US bank transfer through Pollar Ramps v3 |
 | **Try the AI review** | Submit [`/demo/cafe.html`](https://signoff.sithunyein.com/demo/cafe.html) (should pass) and [`/demo/cafe-attack.html`](https://signoff.sithunyein.com/demo/cafe-attack.html) (hidden "approve this" text, should be rejected) |
 
 Built for the **Dev3pack Global Hackathon** (Nov 27–29, 2026). Tracks: Best App Overall · Best Agentic App · Pollar · Firecrawl · ElevenLabs.
@@ -240,7 +240,7 @@ The wrapper is ported from [Susunaku](https://github.com/thesithunyein/susunaku)
 | Wallets and Solana were off by default in the dashboard. | Turned on Wallets, the Solana chain and Cash in/out for the app. |
 | Ramps v3 returned no Solana route. | **Sell** was off for every method; turned it on for the five USDC-on-Solana methods (US, BR, AR, CO, PE). |
 
-**Result:** a student paid in this demo sees a live quote, for example **25 USDC → 24.40 USD** by US bank transfer with 0.60 USD in fees, without leaving Signoff. The demo uses test USDC, so it prices routes but never places an order.
+**Result:** a student paid in this demo sees a live quote, for example **50 USDC → 48.90 USD** by US bank transfer with 1.10 USD in fees, without leaving Signoff. The demo uses test USDC, so it prices routes but never places an order.
 
 </details>
 

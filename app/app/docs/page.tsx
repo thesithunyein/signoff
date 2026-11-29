@@ -196,7 +196,7 @@ node scripts/verify-escrow.mjs <ESCROW_ADDRESS> https://signoff.sithunyein.com`}
           <ul>
             <li>Escrow: <a href="/e/D6iZsn3TxNX4hgNqCsxV72xd7xHaHUkdo5j2FeE8JvJj">D6iZ…JvJj</a></li>
             <li>Release transaction: <a href="https://explorer.solana.com/tx/5JZ3x6N6ndwFdFpyrCYrfFExwRvuQUYFFcZDaEPBPamJYAUognzzGQByEMVsWy1Ca9HJzm2o9Aj5fJShohkfLh1p?cluster=devnet" target="_blank" rel="noreferrer">5JZ3x6N6… on Solana Explorer</a></li>
-            <li>Cash-out quote afterwards: 25 USDC → 24.40 USD by US bank transfer, 0.60 USD in fees.</li>
+            <li>Cash-out quote afterwards: 50 USDC → 48.90 USD by US bank transfer, 1.10 USD in fees.</li>
           </ul>
           <pre><code>{`ALL CHECKS PASSED
 ✓ criteria hash matches published criteria
