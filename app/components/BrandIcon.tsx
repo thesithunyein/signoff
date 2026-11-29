@@ -10,7 +10,7 @@ export function BrandIcon({ slug, glyph, name }: { slug: string; glyph: string; 
   const [ok, setOk] = useState(false);
   const [failed, setFailed] = useState(false);
   return (
-    <span className={`bw-icon${ok ? " bw-icon-logo" : ""}`} aria-hidden>
+    <span className={`bw-icon${ok ? " bw-icon-logo" : ""}`} data-brand={slug} aria-hidden>
       {!ok && glyph}
       {!failed && (
         // eslint-disable-next-line @next/next/no-img-element

@@ -465,6 +465,8 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
   color: var(--btn-fg); background: var(--grad); font-weight: 700; line-height: 1; flex: none;
 }
 .bw-icon-logo { width: 44px; height: 44px; background: #0b100e; border: 1px solid var(--line-2); }
+/* ElevenLabs only publishes a black symbol; show it unaltered on a light tile. */
+.bw-icon-logo[data-brand="elevenlabs"] { background: #f4f6f5; }
 .bw-icon img { width: 32px; height: 32px; object-fit: contain; }
 .bw-item div b { display: block; font: 600 14px var(--display); letter-spacing: -0.02em; }
 .bw-item div span { display: block; font-size: 12px; color: var(--faint); line-height: 1.3; }
