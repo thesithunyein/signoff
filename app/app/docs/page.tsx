@@ -32,9 +32,8 @@ export default function Docs() {
 
       <main className="docs-body">
         <section id="overview">
-          <span className="eyebrow">Documentation</span>
           <h1 style={{ marginTop: 10 }}>
-            How <em>Signoff</em> works
+            How Signoff works
           </h1>
           <p style={{ marginTop: 16, fontSize: 18 }}>
             Signoff is a USDC escrow on Solana for student freelancers. The client locks payment against written

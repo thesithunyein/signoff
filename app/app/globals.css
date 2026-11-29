@@ -531,3 +531,23 @@ html { transition: background-color .3s ease; }
 }
 .theme-toggle:hover { color: var(--paper); background: var(--accent-dim); transform: rotate(-20deg); }
 .theme-toggle svg { width: 18px; height: 18px; }
+
+/* Polish pass: fewer AI tells */
+.status-line { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.status-line i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px var(--accent-dim); animation: blink 2.4s ease-in-out infinite; }
+.proof { margin-top: 22px; font-size: 14px; color: var(--faint); }
+.section-head h2 { margin-top: 0; }
+.step-card .who { font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--accent); font-weight: 500; font-variant-numeric: tabular-nums; }
+.features { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; border-top: 1px solid var(--line); }
+.feature { padding: 22px 0; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+.feature h3 { font-size: 18px; }
+@media (max-width: 760px) { .features { grid-template-columns: 1fr; } }
+.card-hover:hover { transform: none; box-shadow: none; }
+.btn-primary { box-shadow: none; }
+.btn-primary:hover { box-shadow: none; filter: brightness(1.05); }
+.wallet-adapter-button-trigger { box-shadow: none !important; }
+.cta-band { background: var(--ink-2); }
+.big { background: none; -webkit-text-fill-color: currentColor; color: var(--paper); }
+.float-card .fc-amount { background: none; -webkit-text-fill-color: currentColor; color: var(--paper); }
+.built-with { margin-top: -56px; }
+.docs-body h1 em { background: none; -webkit-text-fill-color: currentColor; }

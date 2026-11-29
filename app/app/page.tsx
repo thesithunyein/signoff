@@ -37,7 +37,7 @@ export default function Home() {
     <main className="stack" style={{ gap: 96 }}>
       <section className="hero">
         <div>
-          <span className="pill pill-accent">Live on Solana devnet · USDC escrow</span>
+          <span className="status-line"><i aria-hidden /> Live on Solana devnet</span>
           <h1 style={{ marginTop: 22 }}>
             AI checks the work.
             <br />
@@ -50,13 +50,13 @@ export default function Home() {
           <div className="cta-row">
             <Link className="btn btn-primary" href="/create">Hire a student →</Link>
             <Link className="btn" href="/student">I&apos;m a student</Link>
-            <Link className="btn" href="#how">How it works</Link>
           </div>
-          <div className="stats">
-            <div className="stat"><b className="grad-text">0 SOL</b><span>gas for students</span></div>
-            <div className="stat"><b className="grad-text">100%</b><span>verdicts on-chain</span></div>
-            <div className="stat"><b className="grad-text">0</b><span>operator withdraw paths</span></div>
-          </div>
+          <p className="proof">
+            Open source ·{" "}
+            <a href="https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet" target="_blank" rel="noreferrer">
+              program on Solana Explorer ↗
+            </a>
+          </p>
         </div>
 
         <div className="scene" aria-hidden>
@@ -71,7 +71,7 @@ export default function Home() {
           <i className="sparkle s4" />
           <div className="float-card">
             <div className="fc-row"><span>Escrow · campus café site</span><span className="mono">devnet</span></div>
-            <div className="fc-amount grad-text">25.00 USDC</div>
+            <div className="fc-amount">25.00 USDC</div>
             <div className="fc-status">
               <span>Locked by the program</span>
               <span>AI reviewing · 4/4 criteria</span>
@@ -83,7 +83,6 @@ export default function Home() {
       </section>
 
       <section className="built-with" aria-label="Built with">
-        <span className="eyebrow">Built with</span>
         <div className="bw-row">
           {[
             ["solana", "◎", "Solana", "Escrow program"],
@@ -107,32 +106,27 @@ export default function Home() {
 
       <section id="how" className="section">
         <div className="section-head">
-          <span className="eyebrow">How it works</span>
           <h2>From brief to payout in four steps</h2>
           <p>The client funds the escrow up front, the student delivers, the AI checks, and the program pays.</p>
         </div>
-        <div className="grid4 flow">
-          <div className="card card-hover step-card">
-            <span className="feature-n">01</span>
-            <span className="who">Client</span>
+        <div className="grid4">
+          <div className="card step-card">
+            <span className="who">01 · Client</span>
             <h3>Describe the job</h3>
             <p className="muted small">Speak or type the brief. It becomes clear acceptance criteria, hashed into the escrow so they can&apos;t change later.</p>
           </div>
-          <div className="card card-hover step-card">
-            <span className="feature-n">02</span>
-            <span className="who">Client</span>
+          <div className="card step-card">
+            <span className="who">02 · Client</span>
             <h3>Lock the USDC</h3>
             <p className="muted small">The payment moves into a vault controlled by the Solana program. The student can see it&apos;s funded before starting.</p>
           </div>
-          <div className="card card-hover step-card">
-            <span className="feature-n">03</span>
-            <span className="who">Student + AI</span>
+          <div className="card step-card">
+            <span className="who">03 · Student + AI</span>
             <h3>Deliver and get reviewed</h3>
             <p className="muted small">The student signs in with email and submits a link. The AI reads the page and checks every criterion with quoted evidence.</p>
           </div>
-          <div className="card card-hover step-card">
-            <span className="feature-n">04</span>
-            <span className="who">Program</span>
+          <div className="card step-card">
+            <span className="who">04 · Program</span>
             <h3>Get paid</h3>
             <p className="muted small">A pass opens a dispute window. If the client doesn&apos;t object, the program sends the USDC to the student.</p>
           </div>
@@ -141,47 +135,39 @@ export default function Home() {
 
       <section className="section">
         <div className="section-head">
-          <span className="eyebrow">Why Signoff</span>
           <h2>Built so nobody has to trust anybody</h2>
         </div>
-        <div className="grid3">
-          <div className="card card-hover stack" style={{ gap: 10 }}>
-            <span className="feature-icon">◆</span>
+        <div className="features">
+          <div className="feature">
             <h3>Non-custodial</h3>
             <p className="muted small">Funds live in a program-owned vault. The operator has no way to touch them.</p>
           </div>
-          <div className="card card-hover stack" style={{ gap: 10 }}>
-            <span className="feature-icon">#</span>
+          <div className="feature">
             <h3>Verifiable AI</h3>
             <p className="muted small">Criteria, evidence and every AI report are hashed on-chain and can be recomputed by anyone.</p>
           </div>
-          <div className="card card-hover stack" style={{ gap: 10 }}>
-            <span className="feature-icon">⛨</span>
+          <div className="feature">
             <h3>Manipulation-proof</h3>
             <p className="muted small">Hidden &quot;approve this&quot; text in a submission is detected and the submission fails.</p>
           </div>
-          <div className="card card-hover stack" style={{ gap: 10 }}>
-            <span className="feature-icon">@</span>
+          <div className="feature">
             <h3>Email sign-in for students</h3>
             <p className="muted small">No seed phrase, no extension, no SOL. A Solana wallet is created when they log in.</p>
           </div>
-          <div className="card card-hover stack" style={{ gap: 10 }}>
-            <span className="feature-icon">⏱</span>
+          <div className="feature">
             <h3>Human backstop</h3>
             <p className="muted small">Every approval opens a dispute window, and an arbiter settles anything disputed.</p>
           </div>
-          <div className="card card-hover stack" style={{ gap: 10 }}>
-            <span className="feature-icon">$</span>
+          <div className="feature">
             <h3>Paid in USDC</h3>
             <p className="muted small">Stable value, settled on Solana in seconds, with a live cash-out quote for students.</p>
           </div>
         </div>
       </section>
 
-      <section className="card trust-card stack">
-        <span className="eyebrow">Trust model</span>
+      <section className="card stack">
         <h2>
-          Who can move the money? <em>Only the program.</em>
+          Who can move the money? Only the program.
         </h2>
         <p className="muted">
           The AI verifier can only approve, and an approval only starts a timer the client can stop. Funds can only ever
@@ -192,7 +178,6 @@ export default function Home() {
 
       <section id="faq" className="section">
         <div className="section-head">
-          <span className="eyebrow">FAQ</span>
           <h2>Questions people ask</h2>
         </div>
         <div className="faq">
@@ -207,7 +192,7 @@ export default function Home() {
 
       <section className="cta-band">
         <h2>
-          Ready to stop <em>getting ghosted?</em>
+          Ready to stop getting ghosted?
         </h2>
         <p>Set up an escrow in under a minute. It runs on devnet with test USDC, so it&apos;s free to try.</p>
         <div className="cta-row">
