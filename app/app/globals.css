@@ -737,4 +737,4 @@ body::before { filter: blur(30px); }
 :root[data-theme="light"] .bw-icon-logo[data-brand="solana"], :root[data-theme="light"] .bw-icon-logo[data-brand="usdc"] { background: #ffffff; }
 .bw-icon-logo[data-brand="elevenlabs"] { background: #f4f4f3; }
 :root[data-theme="light"] .docs-body pre, :root[data-theme="light"] .docs-body pre code { color: #efe9e6; }
-:root[data-theme="light"] .btn { background: #ffffff; }
+:root[data-theme="light"] .btn:not(.btn-primary) { background: #ffffff; }
