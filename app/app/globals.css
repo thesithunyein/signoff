@@ -876,8 +876,8 @@ body::before { filter: blur(30px); }
 }
 
 /* ───────────── Hero: clearer escrow card ───────────── */
-.scene .scene-logo { left: 36%; top: 34%; width: 172px; height: 172px; margin: -86px 0 0 -86px; }
-.scene .orbit { left: 36%; top: 34%; }
+.scene .scene-logo { left: 33%; top: 28%; width: 172px; height: 172px; margin: -86px 0 0 -86px; }
+.scene .orbit { left: 33%; top: 28%; }
 .scene .orbit-1 { width: 270px; height: 270px; margin: -135px 0 0 -135px; }
 .scene .orbit-2 { width: 350px; height: 350px; margin: -175px 0 0 -175px; opacity: .7; }
 .scene .scene-glow { inset: 0 24% 30% 0; }
