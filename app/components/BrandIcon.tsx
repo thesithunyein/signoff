@@ -3,12 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Shows /brands/<slug>.svg (an official logo the owner added from that brand's kit)
- * and falls back to a simple glyph tile until that file exists.
+ * Shows /brands/<slug>.svg, or /brands/<slug>.png if there is no SVG (official logos
+ * the owner added from each brand's kit), and falls back to a simple glyph tile.
  */
 export function BrandIcon({ slug, glyph, name }: { slug: string; glyph: string; name: string }) {
   const [ok, setOk] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [ext, setExt] = useState<"svg" | "png">("svg");
+  const miss = () => (ext === "svg" ? setExt("png") : setFailed(true));
   const imgRef = useRef<HTMLImageElement>(null);
 
   // The <img> is server-rendered, so it often finishes loading (or failing)
@@ -17,7 +19,7 @@ export function BrandIcon({ slug, glyph, name }: { slug: string; glyph: string; 
     const img = imgRef.current;
     if (!img || !img.complete) return;
     if (img.naturalWidth > 0) setOk(true);
-    else setFailed(true);
+    else setExt("png");
   }, []);
 
   return (
@@ -26,13 +28,14 @@ export function BrandIcon({ slug, glyph, name }: { slug: string; glyph: string; 
       {!failed && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
+          key={ext}
           ref={imgRef}
-          src={`/brands/${slug}.svg`}
+          src={`/brands/${slug}.${ext}`}
           alt={name}
           width={32}
           height={32}
           onLoad={() => setOk(true)}
-          onError={() => setFailed(true)}
+          onError={miss}
           style={{ display: ok ? "block" : "none" }}
         />
       )}
