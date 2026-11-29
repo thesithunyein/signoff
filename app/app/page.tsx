@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandIcon } from "@/components/BrandIcon";
+import { Pipeline } from "@/components/Pipeline";
 
 const FAQ: { q: string; a: string }[] = [
   {
@@ -45,7 +46,7 @@ export default function Home() {
           </h1>
           <p className="lead">
             Lock the payment before work starts. An AI reviewer checks the delivery against the agreed criteria, and
-            the money releases after a dispute window. No ghosting, no paying for nothing.
+            the money releases after a dispute window.
           </p>
           <div className="cta-row">
             <Link className="btn btn-primary" href="/create">Hire a student →</Link>
@@ -107,28 +108,7 @@ export default function Home() {
           <h2>From brief to payout in four steps</h2>
           <p>The client funds the escrow up front, the student delivers, the AI checks, and the program pays.</p>
         </div>
-        <div className="grid4">
-          <div className="card step-card">
-            <span className="who">01 · Client</span>
-            <h3>Describe the job</h3>
-            <p className="muted small">Speak or type the brief. It becomes clear acceptance criteria, hashed into the escrow so they can&apos;t change later.</p>
-          </div>
-          <div className="card step-card">
-            <span className="who">02 · Client</span>
-            <h3>Lock the USDC</h3>
-            <p className="muted small">The payment moves into a vault controlled by the Solana program. The student can see it&apos;s funded before starting.</p>
-          </div>
-          <div className="card step-card">
-            <span className="who">03 · Student + AI</span>
-            <h3>Deliver and get reviewed</h3>
-            <p className="muted small">The student signs in with email and submits a link. The AI reads the page and checks every criterion with quoted evidence.</p>
-          </div>
-          <div className="card step-card">
-            <span className="who">04 · Program</span>
-            <h3>Get paid</h3>
-            <p className="muted small">A pass opens a dispute window. If the client doesn&apos;t object, the program sends the USDC to the student.</p>
-          </div>
-        </div>
+        <Pipeline />
       </section>
 
       <section className="section">

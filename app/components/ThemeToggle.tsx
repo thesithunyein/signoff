@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 
 type Theme = "dark" | "light";
 
-/** Light is the default; the choice is kept in this browser only. */
+/** Dark is the default; the choice is kept in this browser only. */
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
   }, []);
 
   function toggle() {
