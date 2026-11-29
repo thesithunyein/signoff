@@ -27,6 +27,10 @@
   <a href="https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet">Program on Explorer</a>
 </p>
 
+<p align="center">
+  <a href="https://signoff.sithunyein.com"><img src="docs/hero.png" alt="Signoff landing page: Work checked. Student paid. A student's phone shows 25.00 USDC paid by Signoff after the AI review met 4 of 4 criteria." width="900" /></a>
+</p>
+
 ---
 
 ## Contents
