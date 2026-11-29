@@ -11,18 +11,29 @@ import { POLLAR_KEY } from "./config";
 
 export type PollarStatus = "no-key" | "initialising" | "signed-out" | "authenticating" | "ready" | "error";
 
+/** A cash-out route from Pollar Ramps v3: Solana USDC to a fiat currency on a payment rail. */
 export interface RampCorridor {
-  code: string;
-  currency: string | null;
-}
-export interface RampQuoteView {
-  provider: string;
+  key: string;
+  country: string;
+  currency: string;
   rail: string;
-  fee: number | null;
-  feeCurrency: string | null;
-  rate: number | null;
-  estimatedTime: string | null;
-  recommended: boolean;
+  asset: { code: string; identifier: string | null; chain: "STELLAR" | "POLYGON" | "SOLANA" };
+  fiat: { currency: string; rail: RampRail; country: string };
+  legs: string[];
+}
+type RampRail = "SPEI" | "PIX" | "PSE" | "ACH" | "BREB" | "QR" | "BANK_TRANSFER" | "CASH" | "CARD" | "HOSTED";
+export interface RampQuoteView {
+  amountIn: string;
+  amountOut: string;
+  currency: string;
+  etaSeconds: number | null;
+  legs: string[];
+  fees: { amount: string; currency: string }[];
+  expiresAt: string;
+}
+export interface RampQuoteResult {
+  quotes: RampQuoteView[];
+  rejected: string[];
 }
 
 interface Ctx {
@@ -36,7 +47,7 @@ interface Ctx {
   verifyEmailCode: (code: string) => void;
   logout: () => void;
   loadCorridors: () => Promise<{ list: RampCorridor[]; live: boolean; note: string | null }>;
-  quoteOfframp: (a: { country: string; currency: string; amount: number }) => Promise<RampQuoteView[]>;
+  quoteOfframp: (route: RampCorridor, amount: number) => Promise<RampQuoteResult>;
 }
 
 const PollarCtx = createContext<Ctx | null>(null);
@@ -104,30 +115,57 @@ export function PollarProvider({ children }: { children: ReactNode }) {
   const verifyEmailCode = useCallback((code: string) => void clientRef.current?.verifyEmailCode(code), []);
   const logout = useCallback(() => void clientRef.current?.logout(), []);
 
+  // Pollar Ramps v3 (@pollar/core 0.12): list off-ramp routes, keep the ones that
+  // start from Solana USDC, and quote them leg by leg.
   const loadCorridors = useCallback(async () => {
     const client = clientRef.current;
     if (!client) return { list: [], live: false, note: "Pollar is not configured." };
     try {
-      const { countries } = await client.getRampCountries();
-      return { list: countries, live: true, note: countries.length ? null : "Pollar returned no cash-out countries." };
+      const { routes } = await client.getRampRoutes("OFFRAMP");
+      const list: RampCorridor[] = routes
+        .filter((r) => r.asset.chain === "SOLANA" && r.asset.code.toUpperCase() === "USDC")
+        .map((r) => ({
+          key: `${r.fiat.country}-${r.fiat.currency}-${r.fiat.rail}`,
+          country: r.fiat.country,
+          currency: r.fiat.currency,
+          rail: r.fiat.rail,
+          asset: { code: r.asset.code, identifier: r.asset.identifier, chain: r.asset.chain },
+          fiat: { currency: r.fiat.currency, rail: r.fiat.rail, country: r.fiat.country },
+          legs: r.legs,
+        }));
+      return {
+        list,
+        live: true,
+        note: list.length ? null : "This Pollar app has no cash-out route for Solana USDC yet.",
+      };
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unknown error";
-      return { list: [], live: false, note: `Could not load Pollar cash-out countries. ${message}` };
+      return { list: [], live: false, note: `Could not load Pollar cash-out routes. ${message}` };
     }
   }, []);
 
-  const quoteOfframp = useCallback(async (args: { country: string; currency: string; amount: number }) => {
+  const quoteOfframp = useCallback(async (route: RampCorridor, amount: number): Promise<RampQuoteResult> => {
     const client = clientRef.current;
     if (!client) throw new Error("Pollar is not configured");
-    const { quotes } = await client.getRampsQuote({
-      ...args,
-      amountDenomination: "crypto",
-      chain: "SOLANA",
-      direction: "offramp",
+    const res = await client.quoteRamp({
+      direction: "OFFRAMP",
+      fiat: route.fiat,
+      asset: route.asset,
+      // "in": the amount is what the student sends (USDC), not what they receive.
+      amount: { value: amount.toFixed(2), denomination: "in" },
     });
-    return quotes.map(({ provider, rail, fee, feeCurrency, rate, estimatedTime, recommended }) => ({
-      provider, rail, fee, feeCurrency, rate, estimatedTime, recommended,
-    }));
+    return {
+      quotes: res.quotes.map((q) => ({
+        amountIn: q.amountIn,
+        amountOut: q.amountOut,
+        currency: route.currency,
+        etaSeconds: q.etaSeconds,
+        legs: q.legs.map((l) => l.kind),
+        fees: q.legs.flatMap((l) => l.providerFees.map((f) => ({ amount: f.amount, currency: f.currency }))),
+        expiresAt: q.expiresAt,
+      })),
+      rejected: res.rejected.map((r) => r.failure.detail ?? r.failure.code),
+    };
   }, []);
 
   const value: Ctx = {
