@@ -789,3 +789,8 @@ body::before { filter: blur(30px); }
   .pipe-label { width: 100%; }
 }
 @media (max-width: 560px) { .pipe-stages { grid-template-columns: 1fr; } .pipe-card { grid-column: auto !important; grid-row: auto !important; } }
+
+/* Logos made for light backgrounds keep a white tile in every theme */
+:root[data-theme] .bw-icon-logo[data-brand="pollar"],
+:root[data-theme] .bw-icon-logo[data-brand="elevenlabs"] { background: #ffffff; border-color: rgba(20, 16, 15, 0.12); }
+.bw-icon-logo[data-brand="pollar"] img { width: 30px; height: 30px; }
