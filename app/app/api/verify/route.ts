@@ -9,7 +9,7 @@ import { errMessage, fail, parsePubkey } from "@/lib/server/http";
 import type { Criteria, Report } from "@/lib/types";
 
 export const runtime = "nodejs";
-export const maxDuration = 60;
+export const maxDuration = 300; // free models can be slow; each LLM try is capped at 45s
 
 // Student submits a URL → scrape → AI review → hash → attest on-chain.
 export async function POST(req: Request) {

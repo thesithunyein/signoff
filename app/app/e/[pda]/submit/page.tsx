@@ -28,8 +28,10 @@ export default function SubmitPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ escrow: pda, url: url.trim(), address }),
       });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error ?? "Review failed");
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json) {
+        throw new Error(json?.error ?? "The review took too long or the server failed. Please submit again.");
+      }
       router.push(`/e/${pda}`);
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Review failed");

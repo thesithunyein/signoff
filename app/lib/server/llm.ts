@@ -10,7 +10,11 @@ async function complete(system: string, user: string, maxTokens: number): Promis
     // empty body or are rate-limited. Retry those transient failures only.
     let lastError = "OpenRouter returned an empty response";
     for (let attempt = 0; attempt < 3; attempt++) {
-      const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      // A slow free model must not eat the whole function budget: give each try 45s.
+      let res: Response;
+      try {
+        res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        signal: AbortSignal.timeout(45_000),
         method: "POST",
         headers: { Authorization: `Bearer ${freeKey}`, "content-type": "application/json" },
         body: JSON.stringify({
@@ -20,6 +24,10 @@ async function complete(system: string, user: string, maxTokens: number): Promis
           messages: [{ role: "system", content: system }, { role: "user", content: user }],
         }),
       });
+      } catch {
+        lastError = "OpenRouter free model timed out";
+        continue;
+      }
       if (!res.ok) {
         lastError = `OpenRouter free inference failed (HTTP ${res.status})`;
         if (res.status === 429 || res.status >= 500) continue;
