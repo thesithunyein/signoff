@@ -33,6 +33,23 @@
 
 ---
 
+## Hackathon eligibility at a glance
+
+Dev3pack Global Hackathon · tracks entered and where each requirement is met. Every link and path below is live.
+
+| Requirement | Evidence |
+|---|---|
+| Built on **Solana** | Anchor program [`8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB`](https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet) on devnet · source `programs/signoff/src/lib.rs` · 7/7 tests in `tests/signoff.ts` |
+| **Working app** | Live at [signoff.sithunyein.com](https://signoff.sithunyein.com) · real payout: escrow [`D6iZ…JvJj`](https://signoff.sithunyein.com/e/D6iZsn3TxNX4hgNqCsxV72xd7xHaHUkdo5j2FeE8JvJj), [release tx](https://explorer.solana.com/tx/5JZ3x6N6ndwFdFpyrCYrfFExwRvuQUYFFcZDaEPBPamJYAUognzzGQByEMVsWy1Ca9HJzm2o9Aj5fJShohkfLh1p?cluster=devnet) · `npm run verify:escrow` passes all 5 checks |
+| **Demo video** (≤ 2 min) | [youtu.be/7gkuDSAkQbw](https://youtu.be/7gkuDSAkQbw) · **1:39** |
+| **Open source** | This public repo · MIT licence |
+| **Best Agentic App** | AI agent reviews delivered work and writes its verdict on-chain via `attest`: `app/app/api/verify/route.ts`, `app/lib/server/llm.ts`, prompt-injection pre-scan `app/lib/server/injection.ts`. The program, not the model, decides when money moves. |
+| **Pollar** · README explains the integration | Email OTP login, automatic Solana wallet, balances, live Ramps v3 cash-out quote (`@pollar/core` 0.12.0) · `app/lib/pollar.tsx`, `app/components/StudentLogin.tsx`, `app/app/student/page.tsx` · full write-up: [How Pollar is integrated](#integrations) |
+| **ElevenLabs** · Transcribe speech | Client speaks the job; `scribe_v2` speech-to-text → acceptance criteria · `app/lib/server/elevenlabs.ts`, `app/app/api/criteria/route.ts` |
+| **ElevenLabs** · Generate speech | "Hear verdict" reads the AI decision aloud with `eleven_multilingual_v2` text-to-speech · `app/app/api/speak/route.ts` |
+| **Firecrawl** | `/v2/scrape` of the delivered page (live, `maxAge: 0`) is the evidence the AI must quote; its hash is stored on-chain · `app/lib/server/firecrawl.ts` |
+| **Supabase** | Stores criteria and AI reports, RLS on with no public policies, hashes checked against the chain · `app/lib/server/supabase.ts`, `supabase/schema.sql` |
+
 ## Contents
 
 - [The problem](#the-problem)
