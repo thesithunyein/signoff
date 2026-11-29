@@ -13,6 +13,11 @@
   table { width: 100%; border-collapse: collapse; }
   td { padding: 8px 0; border-bottom: 1px solid #e4d7c6; }
   td:last-child { text-align: right; }
+  form.contact { display: grid; gap: 8px; max-width: 520px; }
+  form.contact input, form.contact textarea { font: inherit; padding: 12px; border: 1px solid #d9c8b3; border-radius: 8px; background: #fff; }
+  form.contact button { font: inherit; padding: 14px 22px; min-height: 48px; background: #3b2416; color: #fbf7f1; border: 0; border-radius: 8px; cursor: pointer; }
+  .small { font-size: 14px; color: #6b5442; }
+  @media (max-width: 600px) { form.contact { max-width: none; } form.contact button { width: 100%; } }
   a.order { display: inline-block; padding: 12px 22px; background: #b5562d; color: #fff; border-radius: 8px; text-decoration: none; }
 </style>
 </head>
@@ -43,6 +48,20 @@
     <h2>Order ahead</h2>
     <p>Skip the line between lectures.</p>
     <a class="order" href="mailto:orders@beanthere.example">Order for pickup</a>
+  </section>
+  <section id="contact">
+    <h2>Contact us</h2>
+    <p>Questions, catering or feedback? Send us a message and we reply within one day.</p>
+    <form class="contact" action="mailto:hello@beanthere.example" method="post" enctype="text/plain">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required />
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required />
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="4" required></textarea>
+      <button type="submit">Send message</button>
+    </form>
+    <p class="small">The form stacks into a single column on phones, with full-width fields and a large tap target for the Send button.</p>
   </section>
 </main>
 </body>
