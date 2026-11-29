@@ -7,7 +7,7 @@ export async function scrape(url: string): Promise<{ markdown: string; rawHtml: 
   const res = await fetch("https://api.firecrawl.dev/v2/scrape", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ url, formats: ["markdown", "rawHtml"], onlyMainContent: false }),
+    body: JSON.stringify({ url, formats: ["markdown", "rawHtml"], onlyMainContent: false, maxAge: 0 }), // always review the live page, never a cached copy
   });
   const json = await res.json().catch(() => null);
   if (!res.ok || !json?.success) {
