@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HeroEscrowCard } from "@/components/HeroEscrowCard";
+import { HeroStage } from "@/components/HeroStage";
 import { BrandIcon } from "@/components/BrandIcon";
 import { Pipeline } from "@/components/Pipeline";
 
@@ -61,14 +61,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="scene" aria-hidden>
-          <div className="scene-glow" />
-          <div className="orbit orbit-2" />
-          <div className="orbit orbit-1" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="scene-logo" src="/logo-256.png" alt="" width={190} height={190} />
-          <HeroEscrowCard />
-        </div>
+        <HeroStage />
       </section>
 
       <section className="built-with" aria-label="Built with">
