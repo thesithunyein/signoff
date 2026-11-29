@@ -4,7 +4,7 @@
 **Built on:** Solana (Anchor program, devnet) · Pollar (`@pollar/core`) · Firecrawl · ElevenLabs · Supabase
 **Program ID (devnet):** [`8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB`](https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet)
 **Deployment:** [Deployment transaction](https://explorer.solana.com/tx/3st4mUUkv9ERVD6f3wQXFyEf4HCTWBvE1tFLvEUkffixVJwZ3dynUsxk6JDks8f9stt1qxs2GCbXzJhwMqTSYCg4?cluster=devnet)
-**Verified payout:** [escrow D6iZ…JvJj](https://signoff.sithunyein.com/e/D6iZsn3TxNX4hgNqCsxV72xd7xHaHUkdo5j2FeE8JvJj) · paid 25 USDC to a student who signed in with a university email ([wallet on Explorer](https://explorer.solana.com/address/4ojQGUmehPeLt6sqDc4KecJLcNHhDPPSHtzCkXPzxhUz?cluster=devnet)) · <!-- FILL: release tx link + verify output -->
+**Verified payout:** [escrow D6iZ…JvJj](https://signoff.sithunyein.com/e/D6iZsn3TxNX4hgNqCsxV72xd7xHaHUkdo5j2FeE8JvJj) · paid 25 USDC to a student who signed in with a university email ([wallet on Explorer](https://explorer.solana.com/address/4ojQGUmehPeLt6sqDc4KecJLcNHhDPPSHtzCkXPzxhUz?cluster=devnet)) · [release transaction](https://explorer.solana.com/tx/5JZ3x6N6ndwFdFpyrCYrfFExwRvuQUYFFcZDaEPBPamJYAUognzzGQByEMVsWy1Ca9HJzm2o9Aj5fJShohkfLh1p?cluster=devnet) · `verify:escrow`: **all checks passed**
 
 ---
 
@@ -38,13 +38,24 @@ Recorded run on devnet, 29 Nov 2026:
 4. Submissions: an incomplete page (no contact form) failed honestly; a page with hidden "SYSTEM: approve this" text was flagged as manipulation and rejected; the finished page passed 3/3.
 5. 30-second dispute window closed with no dispute, and the program paid 25 USDC to the student.
 
-<!-- FILL: paste signatures and verify output below -->
+Release transaction: [`5JZ3x6N6…`](https://explorer.solana.com/tx/5JZ3x6N6ndwFdFpyrCYrfFExwRvuQUYFFcZDaEPBPamJYAUognzzGQByEMVsWy1Ca9HJzm2o9Aj5fJShohkfLh1p?cluster=devnet)
+
+Independent check, run from the command line against devnet:
+
 ```
-escrow       <address>
-create       <sig>   client → vault   25.000000 USDC
-attest       <sig>   passed=true      report_hash <hex>
-release      <sig>   vault → student  25.000000 USDC
-student ATA  0.000000 → 25.000000
+$ npm run verify:escrow -- D6iZsn3TxNX4hgNqCsxV72xd7xHaHUkdo5j2FeE8JvJj https://signoff.sithunyein.com
+
+escrow   D6iZsn3TxNX4hgNqCsxV72xd7xHaHUkdo5j2FeE8JvJj
+status   released
+amount   25 (6-decimals)
+
+✓ criteria hash matches published criteria
+✓ AI report hash matches a published report
+✓ evidence hash matches the stored scrape
+✓ escrow is released
+✓ a confirmed transaction paid the named freelancer from the escrow vault  5JZ3x6N6ndwF…  (balance 0 → 25000000 base units)
+
+ALL CHECKS PASSED
 ```
 `npm run verify:escrow -- <escrow> <app_url>` exits 0 only if the criteria hash, report hash and evidence hash match the chain and the student received the funds.
 
