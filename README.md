@@ -50,7 +50,6 @@
 - [Getting started](#getting-started)
 - [Verify it yourself](#verify-it-yourself)
 - [Limitations](#limitations)
-- [Roadmap](#roadmap)
 - [Contributing](#contributing) · [Code of conduct](#code-of-conduct) · [Licence](#licence)
 
 ---
@@ -365,15 +364,6 @@ Stated plainly:
 - **Web pages only:** reviewing code, designs and documents is future work.
 - **Free AI model:** reviews take 20 to 90 seconds on OpenRouter's free router. A paid model would cut this to a few seconds.
 - **Cash-out is quote-only:** students see live Pollar Ramps prices, but the demo never places an order because the USDC is a test token.
-
-## Roadmap
-
-- [ ] Bind submissions to a signed Pollar session
-- [ ] Multiple independent verifiers with a quorum; verifier in a TEE
-- [ ] Arbiter selected from a reviewer pool
-- [ ] Reviews for GitHub repositories, Figma files and documents
-- [ ] Mainnet with Circle USDC
-- [ ] Place Pollar off-ramp orders from the student page once on mainnet
 
 ## Contributing
 
