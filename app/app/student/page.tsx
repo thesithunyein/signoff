@@ -5,8 +5,9 @@ import { PublicKey } from "@solana/web3.js";
 import { getAccount, getAssociatedTokenAddressSync } from "@solana/spl-token";
 import { useConnection } from "@solana/wallet-adapter-react";
 import { StudentLogin } from "@/components/StudentLogin";
+import { Icon, SectionHead } from "@/components/Icon";
 import { usePollar, type RampCorridor, type RampQuoteResult } from "@/lib/pollar";
-import { fmtUsdc, usdcMint } from "@/lib/config";
+import { explorerAddr, fmtUsdc, usdcMint } from "@/lib/config";
 
 export default function StudentPage() {
   const { connection } = useConnection();
@@ -69,9 +70,23 @@ export default function StudentPage() {
   const eta = (s: number | null) => (s === null ? null : s < 3600 ? `~${Math.max(1, Math.round(s / 60))} min` : `~${Math.round(s / 3600)} h`);
 
   return (
-    <main className="stack" style={{ gap: 20, paddingTop: 20 }}>
-      <h1 style={{ fontSize: 34 }}>Get paid for your work</h1>
-      <section className="card">
+    <main className="flow">
+      <header className="page-head">
+        <div>
+          <span className="eyebrow">For students</span>
+          <h1 className="page-title">Get paid for your work</h1>
+          <p className="page-sub">Sign in with your email to get a Solana wallet. No seed phrase, no gas, no transactions to sign.</p>
+        </div>
+      </header>
+
+      <ol className="how-strip">
+        <li><span className="how-ic"><Icon name="mail" /></span><div><b>Sign in with email</b><span>Pollar creates your wallet</span></div></li>
+        <li><span className="how-ic"><Icon name="link" /></span><div><b>Share your address</b><span>Your client locks the USDC to it</span></div></li>
+        <li><span className="how-ic"><Icon name="coins" /></span><div><b>Deliver and get paid</b><span>The AI checks, the program pays</span></div></li>
+      </ol>
+
+      <section className="card stack">
+        {!address && <SectionHead icon="mail" title="Sign in" hint="Use the same email every time: each email has its own wallet." />}
         <StudentLogin />
       </section>
 
@@ -79,36 +94,44 @@ export default function StudentPage() {
         <>
           <section className="grid2">
             <div className="card stack">
-              <h3>Share this with your client</h3>
-              <p className="small muted">
-                They lock the payment to this address. You never need SOL or to sign a transaction. Always sign in with this same
-                email: a different email gets a different wallet.
-              </p>
-              <div className="mono">{address}</div>
-              <button
-                className="btn"
-                onClick={() => {
-                  void navigator.clipboard.writeText(address);
-                  setCopied(true);
-                  setTimeout(() => setCopied(false), 1500);
-                }}
-              >
-                {copied ? "Copied" : "Copy address"}
-              </button>
+              <SectionHead icon="wallet" title="Your payout address" hint="Send this to your client. They lock the payment to it." />
+              <div className="addr-chip">
+                <span className="mono">{address}</span>
+                <button
+                  type="button"
+                  className={`icon-btn ${copied ? "is-done" : ""}`}
+                  aria-label={copied ? "Copied" : "Copy address"}
+                  title={copied ? "Copied" : "Copy address"}
+                  onClick={() => {
+                    void navigator.clipboard.writeText(address);
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 1500);
+                  }}
+                >
+                  <Icon name={copied ? "check" : "copy"} size={18} />
+                </button>
+              </div>
+              <p className="small muted">Always sign in with this same email: a different email gets a different wallet.</p>
             </div>
             <div className="card stack">
-              <h3>Your balance</h3>
-              <div className="big">{balance === null ? "…" : fmtUsdc(balance)} <span className="muted" style={{ fontSize: 18 }}>USDC</span></div>
-              <p className="small muted">Read live from Solana devnet.</p>
+              <SectionHead icon="coins" title="Balance" hint="Read live from Solana devnet." />
+              <div className="balance">
+                <img src="/brands/usdc.svg" alt="" width={36} height={36} />
+                <span className="big">{balance === null ? "…" : fmtUsdc(balance)}</span>
+                <span className="muted balance-unit">USDC</span>
+              </div>
+              <a className="small ext-link" href={explorerAddr(address)} target="_blank" rel="noreferrer">
+                View wallet on Solana Explorer <Icon name="external" size={14} />
+              </a>
             </div>
           </section>
 
           <section className="card stack">
-            <h3>Cash out</h3>
-            <p className="small muted">
-              Live quotes from Pollar Ramps for turning your Solana USDC into local money. This demo pays in test USDC, so it shows
-              prices only and never places an order.
-            </p>
+            <SectionHead
+              icon="bank"
+              title="Cash out"
+              hint="Live quotes from Pollar Ramps for turning Solana USDC into local money. This demo uses test USDC, so it shows prices only and never places an order."
+            />
             {corridors?.note && <div className="note note-warn small">{corridors.note}</div>}
             {!corridors && <div className="small muted"><span className="spinner" /> Loading cash-out routes…</div>}
             {!!corridors?.list.length && (

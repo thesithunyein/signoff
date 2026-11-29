@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { Criteria } from "@/lib/types";
+import { Icon } from "./Icon";
 
 /** Record a spoken brief → ElevenLabs STT → LLM → criteria. Typing works too. */
 export function VoiceBrief({ onCriteria }: { onCriteria: (c: Criteria, transcript: string) => void }) {
@@ -61,15 +62,29 @@ export function VoiceBrief({ onCriteria }: { onCriteria: (c: Criteria, transcrip
 
   return (
     <div className="stack">
-      <div className="row">
-        <button type="button" className={`btn ${recording ? "btn-danger" : "btn-primary"}`} onClick={toggle} disabled={busy}>
-          {recording ? "■ Stop recording" : "● Speak the job"}
+      <div className="voice-row">
+        <button
+          type="button"
+          className={`voice-btn ${recording ? "is-recording" : ""}`}
+          onClick={toggle}
+          disabled={busy}
+          aria-pressed={recording}
+        >
+          <span className="voice-ic"><Icon name={recording ? "stop" : "mic"} size={20} /></span>
+          {recording ? "Stop and transcribe" : "Speak the job"}
         </button>
-        <span className="small muted">Transcribed by ElevenLabs</span>
+        <span className="voice-by">
+          {recording ? <><span className="rec-dot" /> Listening…</> : <>Transcribed by <img src="/brands/elevenlabs.svg" alt="" width={16} height={16} /> ElevenLabs</>}
+        </span>
       </div>
-      <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="…or type it: I need a landing page for my café with a menu, opening hours and a contact form that works on mobile." />
-      <button type="button" className="btn" disabled={busy || text.trim().length < 10} onClick={() => send(JSON.stringify({ text }), true)}>
-        {busy ? <><span className="spinner" /> Writing criteria…</> : "Turn into acceptance criteria"}
+      <textarea
+        aria-label="Job description"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="…or type it: I need a landing page for my café with a menu, opening hours and a contact form that works on mobile."
+      />
+      <button type="button" className="btn btn-lg" disabled={busy || text.trim().length < 10} onClick={() => send(JSON.stringify({ text }), true)}>
+        {busy ? <><span className="spinner" /> Writing criteria…</> : <><Icon name="sparkle" size={18} /> Turn into acceptance criteria</>}
       </button>
       {error && <div className="note note-bad">{error}</div>}
     </div>

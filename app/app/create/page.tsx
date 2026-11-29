@@ -8,6 +8,7 @@ import { PublicKey, SystemProgram } from "@solana/web3.js";
 import { ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID, getAssociatedTokenAddressSync } from "@solana/spl-token";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { VoiceBrief } from "@/components/VoiceBrief";
+import { Icon, SectionHead } from "@/components/Icon";
 import { useClientProgram } from "@/lib/hooks";
 import { escrowPda, vaultOf } from "@/lib/program";
 import { hashJson, hexToBytes } from "@/lib/hash";
@@ -110,70 +111,111 @@ export default function CreatePage() {
     }
   }
 
+  const step = !criteria ? 1 : 3;
+  const windowLabel = (() => {
+    const n = Number(windowSecs);
+    if (!Number.isFinite(n) || n <= 0) return "the dispute window";
+    if (n < 120) return `${n} seconds`;
+    if (n < 7200) return `${Math.round(n / 60)} minutes`;
+    return `${Math.round(n / 3600)} hours`;
+  })();
+
   return (
-    <main className="stack" style={{ gap: 20, paddingTop: 20 }}>
-      <div className="row" style={{ justifyContent: "space-between" }}>
-        <h1 style={{ fontSize: 34 }}>Hire a student</h1>
-        <WalletMultiButton />
-      </div>
+    <main className="flow">
+      <header className="page-head">
+        <div>
+          <span className="eyebrow">For clients</span>
+          <h1 className="page-title">Hire a student</h1>
+          <p className="page-sub">
+            Describe the job, agree on what &ldquo;done&rdquo; means, and lock the payment. The student is paid only when the work checks out.
+          </p>
+        </div>
+        <div className="page-actions"><WalletMultiButton /></div>
+      </header>
+
+      <ol className="stepper" aria-label="Progress">
+        {["Describe the job", "Agree on criteria", "Lock the payment"].map((label, i) => {
+          const n = i + 1;
+          const state = n < step || (n === 2 && criteria) ? "done" : n === step ? "active" : "todo";
+          return (
+            <li key={label} className={`stepper-item is-${state}`}>
+              <span className="stepper-dot">{state === "done" ? <Icon name="check" size={14} /> : n}</span>
+              <span>{label}</span>
+            </li>
+          );
+        })}
+      </ol>
 
       <section className="card stack">
-        <h2>1 · What do you need?</h2>
+        <SectionHead icon="mic" step={1} title="Describe the job" hint="Speak it or type it. Plain language is fine." />
         <VoiceBrief onCriteria={(c) => setCriteria(c)} />
       </section>
 
       {criteria && (
         <section className="card stack">
-          <h2>2 · Acceptance criteria</h2>
-          <p className="small muted">These get hashed into the escrow. The AI reviewer checks the delivered page against exactly these.</p>
+          <SectionHead
+            icon="checklist"
+            step={2}
+            title="Agree on what “done” means"
+            hint="The AI reviewer checks the delivered page against exactly these. Edit anything before you lock."
+          />
           <div>
-            <label>Job title</label>
-            <input value={criteria.title} onChange={(e) => setCriteria({ ...criteria, title: e.target.value })} />
+            <label htmlFor="job-title">Job title</label>
+            <input id="job-title" value={criteria.title} onChange={(e) => setCriteria({ ...criteria, title: e.target.value })} />
           </div>
-          {criteria.items.map((item, i) => (
-            <div key={i}>
-              <label>Criterion {i + 1}</label>
-              <input value={item} onChange={(e) => editItem(i, e.target.value)} />
-            </div>
-          ))}
+          <ol className="crit-list">
+            {criteria.items.map((item, i) => (
+              <li key={i} className="crit-item">
+                <span className="crit-num">{i + 1}</span>
+                <input aria-label={`Criterion ${i + 1}`} value={item} onChange={(e) => editItem(i, e.target.value)} />
+              </li>
+            ))}
+          </ol>
         </section>
       )}
 
       {criteria && (
         <section className="card stack">
-          <h2>3 · Lock the payment</h2>
+          <SectionHead icon="lock" step={3} title="Lock the payment" hint="The USDC goes into a vault only the program controls." />
           <div>
-            <label>Student&apos;s wallet address</label>
-            <input className="mono" value={student} onChange={(e) => setStudent(e.target.value)} placeholder="Paste the address the student sent you" />
-            {studentTrim && !studentValid && <p className="small" style={{ color: "var(--bad)", marginTop: 6 }}>That doesn&apos;t look like a Solana wallet address.</p>}
-            {isSelf && <p className="small" style={{ color: "var(--bad)", marginTop: 6 }}>This is your own wallet. Paste the student&apos;s address instead.</p>}
+            <label htmlFor="student-addr"><Icon name="user" size={15} className="label-icon" /> Student&apos;s wallet address</label>
+            <input id="student-addr" className="mono" value={student} onChange={(e) => setStudent(e.target.value)} placeholder="Paste the address the student sent you" />
+            {studentTrim && !studentValid && <p className="field-msg is-bad">That doesn&apos;t look like a Solana wallet address.</p>}
+            {isSelf && <p className="field-msg is-bad">This is your own wallet. Paste the student&apos;s address instead.</p>}
+            {studentTrim && studentValid && !isSelf && <p className="field-msg is-good"><Icon name="check" size={14} /> Valid Solana address</p>}
             {!studentTrim && (
-              <p className="small muted" style={{ marginTop: 6 }}>
+              <p className="field-msg">
                 The student opens <a href="/student" target="_blank" rel="noreferrer">I&apos;m a student</a>, signs in with their email and sends you the address shown there.
               </p>
             )}
           </div>
           <div className="grid3">
             <div>
-              <label>Amount (USDC)</label>
-              <input type="number" min="0" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} />
+              <label htmlFor="amt"><Icon name="coins" size={15} className="label-icon" /> Amount (USDC)</label>
+              <input id="amt" type="number" min="0" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} />
             </div>
             <div>
-              <label>Deadline (hours)</label>
-              <input type="number" min="1" value={hours} onChange={(e) => setHours(e.target.value)} />
+              <label htmlFor="dl"><Icon name="clock" size={15} className="label-icon" /> Deadline (hours)</label>
+              <input id="dl" type="number" min="1" value={hours} onChange={(e) => setHours(e.target.value)} />
             </div>
             <div>
-              <label>Dispute window (seconds)</label>
-              <input type="number" min="1" value={windowSecs} onChange={(e) => setWindowSecs(e.target.value)} />
+              <label htmlFor="win"><Icon name="shield" size={15} className="label-icon" /> Dispute window (seconds)</label>
+              <input id="win" type="number" min="1" value={windowSecs} onChange={(e) => setWindowSecs(e.target.value)} />
             </div>
           </div>
-          <p className="small muted">
-            After the AI approves, you have the dispute window to object before the program pays. 30 seconds suits a demo; use a day or more for real jobs.
-          </p>
-          <button className="btn btn-primary" disabled={busy || !publicKey || !program || !studentValid || isSelf || !amountValid} onClick={lock}>
-            {busy ? <><span className="spinner" /> Locking USDC…</> : !publicKey ? "Connect a wallet first" : !studentValid ? "Add the student's address" : `Lock ${amount} USDC in escrow`}
+
+          <ul className="summary">
+            <li><Icon name="lock" size={18} /> <span><b>{amountValid ? amount : "0"} USDC</b> moves into the escrow vault now.</span></li>
+            <li><Icon name="sparkle" size={18} /> <span>The AI checks the work against <b>{criteria.items.filter((c) => c.trim()).length} criteria</b>, quoting evidence for each.</span></li>
+            <li><Icon name="shield" size={18} /> <span>After an approval you have <b>{windowLabel}</b> to dispute before the program pays.</span></li>
+            <li><Icon name="clock" size={18} /> <span>No passing work in <b>{hours} hours</b>? You can take the money back.</span></li>
+          </ul>
+
+          <button className="btn btn-primary btn-lg" disabled={busy || !publicKey || !program || !studentValid || isSelf || !amountValid} onClick={lock}>
+            {busy ? <><span className="spinner" /> Locking USDC…</> : !publicKey ? "Connect a wallet first" : !studentValid ? "Add the student's address" : <><Icon name="lock" size={18} /> Lock {amount} USDC in escrow</>}
           </button>
-          {sig && <a className="small" href={explorerTx(sig)} target="_blank" rel="noreferrer">View transaction ↗</a>}
+          <p className="small muted center">30 seconds suits a demo; use a day or more for real jobs.</p>
+          {sig && <a className="small" href={explorerTx(sig)} target="_blank" rel="noreferrer">View transaction <Icon name="external" size={14} /></a>}
           {error && <div className="note note-bad">{error}</div>}
         </section>
       )}
