@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { StudentLogin } from "@/components/StudentLogin";
 import { usePollar } from "@/lib/pollar";
 import { useEscrow } from "@/lib/hooks";
-import { fmtUsdc } from "@/lib/config";
+import { fmtUsdc, short } from "@/lib/config";
 
 export default function SubmitPage() {
   const { pda } = useParams<{ pda: string }>();
@@ -16,6 +16,16 @@ export default function SubmitPage() {
   const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [elapsed, setElapsed] = useState(0);
+
+  useEffect(() => {
+    if (!busy) return;
+    setElapsed(0);
+    const t = setInterval(() => setElapsed((s) => s + 1), 1000);
+    return () => clearInterval(t);
+  }, [busy]);
+
+  const stage = elapsed < 8 ? "Reading your page with Firecrawl" : elapsed < 60 ? "AI is checking each criterion" : "Still reviewing, free models can be slow";
 
   const isPayee = !!address && data?.onchain.freelancer === address;
 
@@ -52,21 +62,37 @@ export default function SubmitPage() {
         </p>
       )}
 
-      <section className="card">
+      {data?.meta?.criteria.items.length ? (
+        <section className="card stack">
+          <h3>What the reviewer checks</h3>
+          <ol className="small" style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 6 }}>
+            {data.meta.criteria.items.map((c, i) => <li key={i}>{c}</li>)}
+          </ol>
+          <p className="small muted">Every item needs visible proof on the page. Hidden text aimed at the AI makes the submission fail.</p>
+        </section>
+      ) : null}
+
+      <section className="card stack">
+        <h3>1 · Sign in</h3>
         <StudentLogin />
       </section>
 
       {address && data && !isPayee && (
-        <div className="note note-warn">This escrow pays a different wallet. Sign in with the email you shared with the client.</div>
+        <div className="note note-warn">
+          This job pays wallet <span className="mono">{short(data.onchain.freelancer)}</span>, but you are signed in as{" "}
+          <span className="mono">{short(address)}</span>. Sign out and use the email that created that wallet. Each email has its own wallet.
+        </div>
       )}
 
       {isPayee && data?.onchain.status === "funded" && (
         <section className="card stack">
-          <label>Link to your delivered work</label>
+          <h3>2 · Submit your work</h3>
+          <label>Public link to your delivered page</label>
           <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://my-cafe-site.vercel.app" />
           <button className="btn btn-primary" disabled={busy || !/^https?:\/\//.test(url.trim())} onClick={submit}>
-            {busy ? <><span className="spinner" /> Scraping with Firecrawl → AI review → writing verdict on-chain…</> : "Submit for review"}
+            {busy ? <><span className="spinner" /> {stage}… {elapsed}s</> : "Submit for review"}
           </button>
+          <p className="small muted">A review usually takes 20 to 90 seconds. Keep this tab open; the verdict is written on-chain when it finishes.</p>
           {err && <div className="note note-bad">{err}</div>}
         </section>
       )}

@@ -34,6 +34,7 @@
 - [The problem](#the-problem)
 - [The solution](#the-solution)
 - [Demo](#demo)
+  - [Try it in two minutes](#try-it-in-two-minutes)
 - [Features](#features)
 - [How it works](#how-it-works)
 - [Escrow lifecycle](#escrow-lifecycle)
@@ -76,9 +77,24 @@ Students sign in with **email** through Pollar. They get a Solana wallet automat
 | **Demo video** | <!-- FILL: link to the 1:30 video --> |
 | **Program ID (devnet)** | [`8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB`](https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet) |
 | **Deployment** | [Deployment transaction](https://explorer.solana.com/tx/3st4mUUkv9ERVD6f3wQXFyEf4HCTWBvE1tFLvEUkffixVJwZ3dynUsxk6JDks8f9stt1qxs2GCbXzJhwMqTSYCg4?cluster=devnet) |
+| **Verified run** | [Escrow `D6iZ…JvJj`](https://signoff.sithunyein.com/e/D6iZsn3TxNX4hgNqCsxV72xd7xHaHUkdo5j2FeE8JvJj): 25 USDC paid on devnet to a student who signed in with a university email ([wallet](https://explorer.solana.com/address/4ojQGUmehPeLt6sqDc4KecJLcNHhDPPSHtzCkXPzxhUz?cluster=devnet)) |
 | **Try the AI review** | Submit [`/demo/cafe.html`](https://signoff.sithunyein.com/demo/cafe.html) (should pass) and [`/demo/cafe-attack.html`](https://signoff.sithunyein.com/demo/cafe-attack.html) (hidden "approve this" text, should be rejected) |
 
 Built for the **Dev3pack Global Hackathon** (Nov 27–29, 2026). Tracks: Best App Overall · Best Agentic App · Pollar · Firecrawl · ElevenLabs.
+
+### Try it in two minutes
+
+You need two browser windows: one as the client, one as the student.
+
+| Step | Who | What to do |
+|---|---|---|
+| 1 | Student | Open [I'm a student](https://signoff.sithunyein.com/student), sign in with any email, and copy the wallet address shown. Use the same email every time: each email has its own wallet. |
+| 2 | Client | Open [Hire a student](https://signoff.sithunyein.com/create) with Phantom on **devnet**. Speak or type the job and turn it into criteria. |
+| 3 | Client | Paste the student's address, keep the 30-second dispute window, and lock the USDC. Send the student the submit link shown on the escrow page. |
+| 4 | Student | Submit `/demo/cafe-attack.html` first: it is rejected for manipulation. Then submit `/demo/cafe.html`: it passes. |
+| 5 | Both | Watch the dispute window close and the status change to **Paid**. The student page shows the new balance. |
+
+A review takes 20 to 90 seconds on the free model. The client needs devnet SOL for fees and the test USDC mint; the student needs nothing.
 
 ## Features
 
@@ -224,7 +240,7 @@ The wrapper is ported from [Susunaku](https://github.com/thesithunyein/susunaku)
 <details>
 <summary><strong>How Firecrawl and ElevenLabs are integrated</strong></summary>
 
-**Firecrawl:** `app/lib/server/firecrawl.ts` scrapes the delivered URL (full page). The Markdown is the evidence the AI quotes, and `sha256(url + markdown)` is stored on-chain as `evidence_hash`. Identical content reuses the cached verdict, so reviews are stable.
+**Firecrawl:** `app/lib/server/firecrawl.ts` scrapes the delivered URL (full page) with `maxAge: 0`, so every review reads the live page rather than a cached copy. The Markdown is the evidence the AI quotes, and `sha256(url + markdown)` is stored on-chain as `evidence_hash`. Identical content reuses the cached verdict, so reviews are stable.
 
 **ElevenLabs:**
 - *Transcribe Speech* (`scribe_v2`): the client speaks the job on the Create page; the transcript becomes acceptance criteria. `app/app/api/criteria/route.ts`.

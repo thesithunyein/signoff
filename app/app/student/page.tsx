@@ -70,7 +70,10 @@ export default function StudentPage() {
           <section className="grid2">
             <div className="card stack">
               <h3>Share this with your client</h3>
-              <p className="small muted">They lock the payment to this address. You never need SOL or to sign a transaction.</p>
+              <p className="small muted">
+                They lock the payment to this address. You never need SOL or to sign a transaction. Always sign in with this same
+                email: a different email gets a different wallet.
+              </p>
               <div className="mono">{address}</div>
               <button
                 className="btn"

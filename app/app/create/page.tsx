@@ -32,6 +32,17 @@ export default function CreatePage() {
   const [error, setError] = useState<string | null>(null);
   const [sig, setSig] = useState<string | null>(null);
 
+  const studentTrim = student.trim();
+  const studentValid = (() => {
+    try {
+      return studentTrim.length > 0 && PublicKey.isOnCurve(new PublicKey(studentTrim).toBytes());
+    } catch {
+      return false;
+    }
+  })();
+  const amountValid = Number(amount) > 0;
+  const isSelf = !!publicKey && studentTrim === publicKey.toBase58();
+
   function editItem(i: number, v: string) {
     if (!criteria) return;
     const items = [...criteria.items];
@@ -132,8 +143,15 @@ export default function CreatePage() {
         <section className="card stack">
           <h2>3 · Lock the payment</h2>
           <div>
-            <label>Student&apos;s Solana address (from their Signoff student page)</label>
-            <input className="mono" value={student} onChange={(e) => setStudent(e.target.value)} placeholder="Student wallet address" />
+            <label>Student&apos;s wallet address</label>
+            <input className="mono" value={student} onChange={(e) => setStudent(e.target.value)} placeholder="Paste the address the student sent you" />
+            {studentTrim && !studentValid && <p className="small" style={{ color: "var(--bad)", marginTop: 6 }}>That doesn&apos;t look like a Solana wallet address.</p>}
+            {isSelf && <p className="small" style={{ color: "var(--bad)", marginTop: 6 }}>This is your own wallet. Paste the student&apos;s address instead.</p>}
+            {!studentTrim && (
+              <p className="small muted" style={{ marginTop: 6 }}>
+                The student opens <a href="/student" target="_blank" rel="noreferrer">I&apos;m a student</a>, signs in with their email and sends you the address shown there.
+              </p>
+            )}
           </div>
           <div className="grid3">
             <div>
@@ -149,8 +167,11 @@ export default function CreatePage() {
               <input type="number" min="1" value={windowSecs} onChange={(e) => setWindowSecs(e.target.value)} />
             </div>
           </div>
-          <button className="btn btn-primary" disabled={busy || !publicKey || !program} onClick={lock}>
-            {busy ? <><span className="spinner" /> Locking USDC…</> : publicKey ? `Lock ${amount} USDC in escrow` : "Connect a wallet first"}
+          <p className="small muted">
+            After the AI approves, you have the dispute window to object before the program pays. 30 seconds suits a demo; use a day or more for real jobs.
+          </p>
+          <button className="btn btn-primary" disabled={busy || !publicKey || !program || !studentValid || isSelf || !amountValid} onClick={lock}>
+            {busy ? <><span className="spinner" /> Locking USDC…</> : !publicKey ? "Connect a wallet first" : !studentValid ? "Add the student's address" : `Lock ${amount} USDC in escrow`}
           </button>
           {sig && <a className="small" href={explorerTx(sig)} target="_blank" rel="noreferrer">View transaction ↗</a>}
           {error && <div className="note note-bad">{error}</div>}

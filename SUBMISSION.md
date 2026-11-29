@@ -64,6 +64,9 @@ Problems found, diagnosed and fixed while building:
 | 7 | Node couldn't reach devnet from WSL | IPv6 DNS lookups stalled | `RES_OPTIONS=no-aaaa` for Node processes (documented in README) |
 | 8 | Logo tiles stuck on placeholders | Images loaded before React attached `onLoad` | Check `img.complete` on mount |
 | 9 | Cash-out panel showed `SDK_RAMPS_MOVED_TO_V3` | During the hackathon Pollar moved ramps to its v3 API, which needs `@pollar/*` 0.12 (`quoteRamp`); Signoff is on 0.11 | Detect the code and show a clear notice instead of a raw error; login, wallet and balances are unaffected. Upgrade to 0.12 is the next step |
+| 10 | A fixed page could be reviewed as the old version | Firecrawl `/v2/scrape` serves cached copies by default | `maxAge: 0`: every review scrapes the live page, so a student can't swap content after review either |
+| 11 | Review sometimes failed with a JSON error | A slow free model hit Vercel's 60s function limit and Vercel returned an HTML error page | Each model try capped at 45s with retry, function limit raised to 300s, clear retry message in the UI |
+| 12 | Student signed in with the wrong email and got a different wallet | Each Pollar email has its own wallet | Submit page names the wallet the job pays and the one you're signed in with; student page reminds you to reuse the same email |
 
 ### 3 · Proof of real usage
 <!-- FILL: a second real person, their own email login, paid once. Escrow + tx links. -->
