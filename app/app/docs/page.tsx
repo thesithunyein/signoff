@@ -180,7 +180,7 @@ export default function Docs() {
           <p>Every escrow page recomputes the criteria and report hashes in your browser and compares them with the program. From the command line:</p>
           <pre><code>{`git clone ${REPO}
 cd signoff && npm install
-node scripts/verify-escrow.mjs <ESCROW_ADDRESS> https://signoff-chi.vercel.app`}</code></pre>
+node scripts/verify-escrow.mjs <ESCROW_ADDRESS> https://signoff.sithunyein.com`}</code></pre>
           <p>The script reads the escrow straight from devnet, recomputes every hash and checks the payout. It exits with an error unless everything matches.</p>
         </section>
 

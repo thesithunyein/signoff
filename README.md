@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://signoff-chi.vercel.app"><img alt="Live app" src="https://img.shields.io/badge/live-signoff--chi.vercel.app-df2a1c?style=flat-square" /></a>
+  <a href="https://signoff.sithunyein.com"><img alt="Live app" src="https://img.shields.io/badge/live-signoff.sithunyein.com-df2a1c?style=flat-square" /></a>
   <a href="https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet"><img alt="Solana devnet" src="https://img.shields.io/badge/Solana-devnet-9945FF?style=flat-square&logo=solana&logoColor=white" /></a>
   <img alt="Anchor 0.30.1" src="https://img.shields.io/badge/Anchor-0.30.1-1a1a1a?style=flat-square" />
   <img alt="Rust" src="https://img.shields.io/badge/Rust-program-b7410e?style=flat-square&logo=rust&logoColor=white" />
@@ -21,8 +21,8 @@
 </p>
 
 <p align="center">
-  <a href="https://signoff-chi.vercel.app">Live app</a> ·
-  <a href="https://signoff-chi.vercel.app/docs">Docs</a> ·
+  <a href="https://signoff.sithunyein.com">Live app</a> ·
+  <a href="https://signoff.sithunyein.com/docs">Docs</a> ·
   <a href="#demo">Demo video</a> ·
   <a href="https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet">Program on Explorer</a>
 </p>
@@ -72,11 +72,11 @@ Students sign in with **email** through Pollar. They get a Solana wallet automat
 
 | | |
 |---|---|
-| **Live app** | https://signoff-chi.vercel.app |
+| **Live app** | https://signoff.sithunyein.com |
 | **Demo video** | <!-- FILL: link to the 1:30 video --> |
 | **Program ID (devnet)** | [`8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB`](https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet) |
 | **Deployment** | [Deployment transaction](https://explorer.solana.com/tx/3st4mUUkv9ERVD6f3wQXFyEf4HCTWBvE1tFLvEUkffixVJwZ3dynUsxk6JDks8f9stt1qxs2GCbXzJhwMqTSYCg4?cluster=devnet) |
-| **Try the AI review** | Submit [`/demo/cafe.html`](https://signoff-chi.vercel.app/demo/cafe.html) (should pass) and [`/demo/cafe-attack.html`](https://signoff-chi.vercel.app/demo/cafe-attack.html) (hidden "approve this" text, should be rejected) |
+| **Try the AI review** | Submit [`/demo/cafe.html`](https://signoff.sithunyein.com/demo/cafe.html) (should pass) and [`/demo/cafe-attack.html`](https://signoff.sithunyein.com/demo/cafe-attack.html) (hidden "approve this" text, should be rejected) |
 
 Built for the **Dev3pack Global Hackathon** (Nov 27–29, 2026). Tracks: Best App Overall · Best Agentic App · Pollar · Firecrawl · ElevenLabs.
 
@@ -324,7 +324,7 @@ If Node's RPC requests time out on WSL Ubuntu while `curl -4` works, the IPv6 DN
 ## Verify it yourself
 
 ```bash
-node scripts/verify-escrow.mjs <ESCROW_ADDRESS> https://signoff-chi.vercel.app
+node scripts/verify-escrow.mjs <ESCROW_ADDRESS> https://signoff.sithunyein.com
 ```
 
 Reads the escrow account straight from devnet, fetches the published criteria, report and stored scrape, recomputes every hash, and confirms the vault transfer to the named student. **It exits non-zero unless everything matches.** The escrow page also checks the criteria and report hashes in your browser.
