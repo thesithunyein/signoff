@@ -306,7 +306,7 @@ npm run dev
 | `NEXT_PUBLIC_RPC_URL` | Public | Solana devnet RPC |
 | `NEXT_PUBLIC_USDC_MINT` | Public | USDC mint used by escrows |
 | `NEXT_PUBLIC_VERIFIER` | Public | Verifier public key |
-| `NEXT_PUBLIC_ARBITER` | Public | Dispute arbiter (falls back to the client for testing) |
+| `NEXT_PUBLIC_ARBITER` | Public | Dispute arbiter wallet, separate from the client (if left empty, falls back to the client; local testing only) |
 | `NEXT_PUBLIC_POLLAR_KEY` | Public | Pollar publishable key (`pub_testnet_…`) |
 | `VERIFIER_SECRET_KEY` | **Server** | Verifier keypair that signs `attest` and `release` |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | **Server** | Report storage |

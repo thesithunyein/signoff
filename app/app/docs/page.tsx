@@ -189,7 +189,7 @@ node scripts/verify-escrow.mjs <ESCROW_ADDRESS> https://signoff.sithunyein.com`}
           <ul>
             <li>Devnet only, with a test USDC token.</li>
             <li>One verifier key, run by Signoff. A compromised key could approve bad work, but only toward the named student and only after a window the client can stop.</li>
-            <li>The arbiter is a single wallet chosen when the escrow is created. If none is configured, it falls back to the client&apos;s own wallet, which is only suitable for testing.</li>
+            <li>The arbiter is a single wallet, fixed when the escrow is created. On this deployment it is a separate Signoff wallet, not the client, so a client cannot settle their own dispute. A multisig or DAO arbiter is the next step.</li>
             <li>Submissions are tied to the student&apos;s address, not yet to a signed login session.</li>
             <li>Reviews cover public web pages. Code, design files and documents are next.</li>
           </ul>
