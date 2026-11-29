@@ -41,9 +41,9 @@ export default function Home() {
         <div>
           <span className="status-line"><i aria-hidden /> Live on Solana devnet</span>
           <h1 style={{ marginTop: 22 }}>
-            AI checks the work.
+            Work checked.
             <br />
-            <em>Solana pays the student.</em>
+            <em>Student paid.</em>
           </h1>
           <p className="lead">
             Lock the payment before work starts. An AI reviewer checks the delivery against the agreed criteria, and
