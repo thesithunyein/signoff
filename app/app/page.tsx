@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HeroEscrowCard } from "@/components/HeroEscrowCard";
 import { BrandIcon } from "@/components/BrandIcon";
 import { Pipeline } from "@/components/Pipeline";
 
@@ -66,18 +67,7 @@ export default function Home() {
           <div className="orbit orbit-1" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="scene-logo" src="/logo-256.png" alt="" width={190} height={190} />
-          <i className="sparkle s1" />
-          <i className="sparkle s2" />
-          <div className="float-card">
-            <div className="fc-row"><span>Escrow · campus café site</span><span className="mono">devnet</span></div>
-            <div className="fc-amount">25.00 USDC</div>
-            <div className="fc-status">
-              <span>Locked by the program</span>
-              <span>AI reviewing · 4/4 criteria</span>
-              <span>Paid to the student</span>
-            </div>
-            <div className="fc-bar"><i /></div>
-          </div>
+          <HeroEscrowCard />
         </div>
       </section>
 

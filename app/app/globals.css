@@ -874,3 +874,47 @@ body::before { filter: blur(30px); }
 @media (prefers-reduced-motion: reduce) {
   .voice-btn.is-recording .voice-ic, .rec-dot { animation: none; }
 }
+
+/* ───────────── Hero: clearer escrow card ───────────── */
+.scene .scene-logo { left: 36%; top: 34%; width: 172px; height: 172px; margin: -86px 0 0 -86px; }
+.scene .orbit { left: 36%; top: 34%; }
+.scene .orbit-1 { width: 270px; height: 270px; margin: -135px 0 0 -135px; }
+.scene .orbit-2 { width: 350px; height: 350px; margin: -175px 0 0 -175px; opacity: .7; }
+.scene .scene-glow { inset: 0 24% 30% 0; }
+
+.hero-card {
+  position: absolute; right: 0; bottom: 0; width: 300px; padding: 18px; border-radius: 20px;
+  background: var(--float-bg); border: 1px solid var(--line-2);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--card-shadow);
+  transform: rotateY(-10deg) rotateX(5deg); animation: cardBob 7s ease-in-out infinite;
+}
+.hc-top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--muted); }
+.hc-net { font: 500 11px var(--mono); padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); }
+.hc-parties { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 13px; color: var(--muted); }
+.hc-party { display: inline-flex; align-items: center; gap: 7px; }
+.hc-avatar { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 999px; font: 600 11px var(--sans); color: var(--paper); background: var(--ink-3, rgba(255,255,255,.08)); border: 1px solid var(--line-2); }
+.hc-avatar.is-student { color: #fff; background: var(--accent); border-color: var(--accent); }
+.hc-flow { color: var(--accent); display: inline-flex; }
+.hc-amount { margin-top: 10px; font: 600 32px/1.1 var(--display); letter-spacing: -0.04em; color: var(--paper); transition: color .4s; }
+.hc-amount span { font-size: 16px; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
+.hc-amount.is-paid { color: var(--good); }
+.hc-steps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.hc-step { display: grid; grid-template-columns: 24px auto 1fr; align-items: center; gap: 10px; font-size: 13px; color: var(--faint); transition: color .35s; }
+.hc-ic { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--line-2); transition: all .35s; }
+.hc-label { font-weight: 600; }
+.hc-detail { justify-self: end; font-size: 12px; }
+.hc-step.is-active { color: var(--paper); }
+.hc-step.is-active .hc-ic { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); box-shadow: 0 0 0 4px var(--accent-dim); }
+.hc-step.is-active .hc-detail { color: var(--muted); }
+.hc-step.is-done { color: var(--paper); }
+.hc-step.is-done .hc-ic { color: #fff; background: var(--good); border-color: var(--good); }
+.hc-step.is-done .hc-detail { color: var(--muted); }
+.hc-bar { height: 4px; margin-top: 14px; border-radius: 4px; background: var(--line-2); overflow: hidden; }
+.hc-bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; transition: width .6s cubic-bezier(.2,.8,.2,1); }
+
+@media (max-width: 860px) {
+  .scene .scene-logo, .scene .orbit { left: 50%; top: 32%; }
+  .hero-card { left: 50%; right: auto; margin-left: -150px; transform: none; animation: none; }
+}
+@media (max-width: 860px) { .scene { height: 440px; } }

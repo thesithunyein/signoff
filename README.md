@@ -78,6 +78,7 @@ Students sign in with **email** through Pollar. They get a Solana wallet automat
 | **Program ID (devnet)** | [`8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB`](https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet) |
 | **Deployment** | [Deployment transaction](https://explorer.solana.com/tx/3st4mUUkv9ERVD6f3wQXFyEf4HCTWBvE1tFLvEUkffixVJwZ3dynUsxk6JDks8f9stt1qxs2GCbXzJhwMqTSYCg4?cluster=devnet) |
 | **Verified run** | [Escrow `D6iZ…JvJj`](https://signoff.sithunyein.com/e/D6iZsn3TxNX4hgNqCsxV72xd7xHaHUkdo5j2FeE8JvJj): 25 USDC paid on devnet to a student who signed in with a university email ([wallet](https://explorer.solana.com/address/4ojQGUmehPeLt6sqDc4KecJLcNHhDPPSHtzCkXPzxhUz?cluster=devnet), [release tx](https://explorer.solana.com/tx/5JZ3x6N6ndwFdFpyrCYrfFExwRvuQUYFFcZDaEPBPamJYAUognzzGQByEMVsWy1Ca9HJzm2o9Aj5fJShohkfLh1p?cluster=devnet)). `verify:escrow` passes all five checks. |
+| **Live cash-out quote** | Sign in on [I'm a student](https://signoff.sithunyein.com/student): 25 USDC → 24.40 USD by US bank transfer through Pollar Ramps v3 |
 | **Try the AI review** | Submit [`/demo/cafe.html`](https://signoff.sithunyein.com/demo/cafe.html) (should pass) and [`/demo/cafe-attack.html`](https://signoff.sithunyein.com/demo/cafe-attack.html) (hidden "approve this" text, should be rejected) |
 
 Built for the **Dev3pack Global Hackathon** (Nov 27–29, 2026). Tracks: Best App Overall · Best Agentic App · Pollar · Firecrawl · ElevenLabs.
@@ -206,7 +207,7 @@ Found a vulnerability? Please read [SECURITY.md](SECURITY.md) and report it priv
 | Service | Role in Signoff | Code |
 |---|---|---|
 | **Solana + Anchor** | Escrow program, USDC vault, every payout | `programs/signoff/src/lib.rs` |
-| **Pollar** | Email login, Solana wallet, balances, off-ramp quotes | `app/lib/pollar.tsx`, `app/components/StudentLogin.tsx` |
+| **Pollar** | Email login, Solana wallet, balances, live Ramps v3 cash-out quotes (`@pollar/core` 0.12.0) | `app/lib/pollar.tsx`, `app/components/StudentLogin.tsx` |
 | **Firecrawl** | Scrapes the delivered page into evidence | `app/lib/server/firecrawl.ts` |
 | **ElevenLabs** | Speech-to-text for briefs (`scribe_v2`), text-to-speech for verdicts | `app/lib/server/elevenlabs.ts` |
 | **OpenRouter** | Language model for criteria and reviews | `app/lib/server/llm.ts` |
@@ -234,6 +235,9 @@ The wrapper is ported from [Susunaku](https://github.com/thesithunyein/susunaku)
 | The quote request omitted the chain and denomination. | Request a Solana off-ramp quote in crypto units and display the provider response. |
 | Pollar moved ramps to its v3 API (`SDK_RAMPS_MOVED_TO_V3`), which needs `@pollar/*` 0.12. | Upgraded to `@pollar/core` 0.12.0: routes from `getRampRoutes("OFFRAMP")`, quotes from `quoteRamp`, shown leg by leg. |
 | Wallets and Solana were off by default in the dashboard. | Turned on Wallets, the Solana chain and Cash in/out for the app. |
+| Ramps v3 returned no Solana route. | **Sell** was off for every method; turned it on for the five USDC-on-Solana methods (US, BR, AR, CO, PE). |
+
+**Result:** a student paid in this demo sees a live quote, for example **25 USDC → 24.40 USD** by US bank transfer with 0.60 USD in fees, without leaving Signoff. The demo uses test USDC, so it prices routes but never places an order.
 
 </details>
 
@@ -279,7 +283,7 @@ signoff/
 │   │       ├── criteria/         ElevenLabs STT → criteria
 │   │       ├── speak/            ElevenLabs TTS verdict
 │   │       └── escrows/          Publish criteria (hash-checked), read escrow
-│   ├── components/               UI components (pipeline, timeline, checklist…)
+│   ├── components/               UI: hero escrow card, pipeline, timeline, checklist, line icons, voice brief
 │   ├── lib/                      Program client, hashing, Pollar, server helpers
 │   └── public/demo/              Honest and attack demo pages
 ├── scripts/
@@ -352,9 +356,11 @@ Stated plainly:
 
 - **Devnet only**, with a test USDC mint.
 - **One verifier key**, run by Signoff. A compromised key could approve bad work, but only toward the named student and only after a window the client can stop.
-- **Single arbiter** chosen at creation, not yet a reviewer network.
+- **Single arbiter**, a separate wallet from the client, fixed at creation; not yet a reviewer network.
 - **Submissions are tied to the student's address**, not yet to a signed login session, so anyone who knows the escrow could submit a URL on the student's behalf. Funds can still only go to the student.
 - **Web pages only:** reviewing code, designs and documents is future work.
+- **Free AI model:** reviews take 20 to 90 seconds on OpenRouter's free router. A paid model would cut this to a few seconds.
+- **Cash-out is quote-only:** students see live Pollar Ramps prices, but the demo never places an order because the USDC is a test token.
 
 ## Roadmap
 
@@ -363,6 +369,7 @@ Stated plainly:
 - [ ] Arbiter selected from a reviewer pool
 - [ ] Reviews for GitHub repositories, Figma files and documents
 - [ ] Mainnet with Circle USDC
+- [ ] Place Pollar off-ramp orders from the student page once on mainnet
 
 ## Contributing
 
