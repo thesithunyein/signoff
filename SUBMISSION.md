@@ -80,7 +80,7 @@ Problems found, diagnosed and fixed while building:
 | 12 | Student signed in with the wrong email and got a different wallet | Each Pollar email has its own wallet | Submit page names the wallet the job pays and the one you're signed in with; student page reminds you to reuse the same email |
 
 ### 3 · Proof of real usage
-<!-- FILL: a second real person, their own email login, paid once. Escrow + tx links. -->
+Two full payouts on devnet to a student wallet created by a university-email Pollar login (50 USDC received in total, 0 SOL ever held). Both runs went through the attack page being rejected and the real page passing. The first is independently checked by `verify:escrow` above. Usage so far is by the builder; outside users are the next step.
 
 ### 4 · Project clarity
 One sentence: **AI checks the work. Solana pays the student.**
