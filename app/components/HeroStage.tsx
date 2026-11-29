@@ -62,14 +62,14 @@ export function HeroStage() {
           <p className="hs-app-unit">USDC on Solana</p>
           <ul className="hs-list">
             <li>
-              <span>Café landing page</span>
+              <span>Café website</span>
               <span className="hs-tag">
                 <span className="hs-swap hs-swap--a hs-tag--wait">Reviewing</span>
                 <span className="hs-swap hs-swap--b hs-tag--paid">Paid</span>
               </span>
             </li>
-            <li><span>Club poster site</span><span className="hs-tag"><span className="hs-tag--paid">Paid</span></span></li>
-            <li><span>Portfolio page</span><span className="hs-tag"><span className="hs-tag--paid">Paid</span></span></li>
+            <li><span>Club poster</span><span className="hs-tag"><span className="hs-tag--paid">Paid</span></span></li>
+            <li><span>Portfolio</span><span className="hs-tag"><span className="hs-tag--paid">Paid</span></span></li>
           </ul>
         </div>
       </div>
