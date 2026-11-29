@@ -44,7 +44,12 @@ export function HeroStage() {
       </div>
 
       <div className="hs-phone">
+        <span className="hs-btn hs-btn--power" />
+        <span className="hs-btn hs-btn--vol1" />
+        <span className="hs-btn hs-btn--vol2" />
         <div className="hs-screen">
+          <div className="hs-glare" />
+          <div className="hs-status"><span>9:41</span><span className="hs-status-ic"><i /><i /><i /></span></div>
           <div className="hs-notch" />
           <div className="hs-toast">
             <span className="hs-toast-ic"><CheckSvg /></span>
@@ -71,6 +76,7 @@ export function HeroStage() {
             <li><span>Club poster</span><span className="hs-tag"><span className="hs-tag--paid">Paid</span></span></li>
             <li><span>Portfolio</span><span className="hs-tag"><span className="hs-tag--paid">Paid</span></span></li>
           </ul>
+          <div className="hs-home" />
         </div>
       </div>
     </div>
