@@ -26,6 +26,7 @@ export default function Docs() {
         <a href="#integrations">Integrations</a>
         <span>Reference</span>
         <a href="#verify">Verify it yourself</a>
+        <a href="#run">Verified run</a>
         <a href="#limits">Limitations</a>
         <a href="#links">Links</a>
       </nav>
@@ -57,10 +58,11 @@ export default function Docs() {
           </ol>
           <h3>If you&apos;re the student</h3>
           <ol>
-            <li>Open <Link href="/student">I&apos;m a student</Link> and sign in with your email. A Solana wallet is created for you.</li>
+            <li>Open <Link href="/student">I&apos;m a student</Link> and sign in with your email. A Solana wallet is created for you. Use the same email every time: each email has its own wallet.</li>
             <li>Give the client your wallet address so they can create the escrow.</li>
             <li>When the work is live, open the submit link and paste the URL of your delivered page.</li>
             <li>If the review passes and the client doesn&apos;t dispute, the USDC arrives in your wallet automatically.</li>
+            <li>On your student page, pick a cash-out route to see a live Pollar quote for turning the USDC into local money.</li>
           </ol>
           <p>Signoff runs on devnet with a test USDC token, so trying it costs nothing.</p>
         </section>
@@ -109,13 +111,13 @@ export default function Docs() {
         <section id="ai">
           <h2>AI verification</h2>
           <ol>
-            <li><strong>Scrape:</strong> Firecrawl fetches the full delivered page as markdown.</li>
+            <li><strong>Scrape:</strong> Firecrawl fetches the full delivered page as markdown, with caching off (<code>maxAge: 0</code>) so the review always reads the live page.</li>
             <li><strong>Pre-scan:</strong> the text is checked for instructions aimed at the reviewer.</li>
             <li><strong>Review:</strong> a language model checks each criterion and must quote the exact text that satisfies it.</li>
             <li><strong>Decide:</strong> the server passes the work only if every criterion passed and no manipulation was detected.</li>
             <li><strong>Record:</strong> the verifier signs <code>attest</code> with <code>sha256(url + page)</code> as the evidence hash and the hash of the full report.</li>
           </ol>
-          <p>Identical content reuses the cached verdict, so the same page always gets the same answer.</p>
+          <p>Identical content reuses the cached verdict, so the same page always gets the same answer. On the free model a review takes 20 to 90 seconds; each model call is capped at 45 seconds and retried, and the function may run for up to five minutes.</p>
         </section>
 
         <section id="injection">
@@ -165,7 +167,7 @@ export default function Docs() {
               </thead>
               <tbody>
                 <tr><td>Solana + Anchor</td><td>The escrow program, USDC vault and every payout.</td></tr>
-                <tr><td>Pollar</td><td>Email sign-in for students, their Solana wallet, balances and live cash-out quotes.</td></tr>
+                <tr><td>Pollar</td><td>Email sign-in for students, their Solana wallet, balances, and live cash-out quotes through Ramps v3 (<code>@pollar/core</code> 0.12.0: <code>getRampRoutes(&quot;OFFRAMP&quot;)</code>, then <code>quoteRamp</code>).</td></tr>
                 <tr><td>Firecrawl</td><td>Scrapes the delivered page into the evidence the AI quotes.</td></tr>
                 <tr><td>ElevenLabs</td><td>Speech-to-text turns a spoken brief into criteria; text-to-speech reads the verdict aloud.</td></tr>
                 <tr><td>OpenRouter</td><td>The language model that writes criteria and reviews submissions.</td></tr>
@@ -184,6 +186,26 @@ node scripts/verify-escrow.mjs <ESCROW_ADDRESS> https://signoff.sithunyein.com`}
           <p>The script reads the escrow straight from devnet, recomputes every hash and checks the payout. It exits with an error unless everything matches.</p>
         </section>
 
+        <section id="run">
+          <h2>Verified run</h2>
+          <p>
+            A full run on devnet, 29 November 2026: the brief was spoken and transcribed, 25 USDC was locked, a page with
+            no contact form failed, a page with hidden &ldquo;approve this&rdquo; text was rejected as manipulation, the finished
+            page passed, and after the dispute window the program paid a student who signed in with a university email.
+          </p>
+          <ul>
+            <li>Escrow: <a href="/e/D6iZsn3TxNX4hgNqCsxV72xd7xHaHUkdo5j2FeE8JvJj">D6iZ…JvJj</a></li>
+            <li>Release transaction: <a href="https://explorer.solana.com/tx/5JZ3x6N6ndwFdFpyrCYrfFExwRvuQUYFFcZDaEPBPamJYAUognzzGQByEMVsWy1Ca9HJzm2o9Aj5fJShohkfLh1p?cluster=devnet" target="_blank" rel="noreferrer">5JZ3x6N6… on Solana Explorer</a></li>
+            <li>Cash-out quote afterwards: 25 USDC → 24.40 USD by US bank transfer, 0.60 USD in fees.</li>
+          </ul>
+          <pre><code>{`ALL CHECKS PASSED
+✓ criteria hash matches published criteria
+✓ AI report hash matches a published report
+✓ evidence hash matches the stored scrape
+✓ escrow is released
+✓ a confirmed transaction paid the named freelancer from the escrow vault`}</code></pre>
+        </section>
+
         <section id="limits">
           <h2>Limitations</h2>
           <ul>
@@ -192,6 +214,8 @@ node scripts/verify-escrow.mjs <ESCROW_ADDRESS> https://signoff.sithunyein.com`}
             <li>The arbiter is a single wallet, fixed when the escrow is created. On this deployment it is a separate Signoff wallet, not the client, so a client cannot settle their own dispute. A multisig or DAO arbiter is the next step.</li>
             <li>Submissions are tied to the student&apos;s address, not yet to a signed login session.</li>
             <li>Reviews cover public web pages. Code, design files and documents are next.</li>
+            <li>The free language model is slow: 20 to 90 seconds per review. A paid model would take a few seconds.</li>
+            <li>Cash-out is quote-only. Students see live Pollar prices, but no order is placed because the USDC is a test token.</li>
           </ul>
         </section>
 

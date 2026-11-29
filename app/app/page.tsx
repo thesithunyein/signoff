@@ -3,6 +3,16 @@ import { HeroStage } from "@/components/HeroStage";
 import { BrandIcon } from "@/components/BrandIcon";
 import { Pipeline } from "@/components/Pipeline";
 
+const BUILT_WITH: [string, string, string, string][] = [
+  ["solana", "◎", "Solana", "Escrow program"],
+  ["usdc", "$", "USDC", "Settlement"],
+  ["anchor", "A", "Anchor", "Program framework"],
+  ["pollar", "@", "Pollar", "Email wallets and cash-out"],
+  ["firecrawl", "F", "Firecrawl", "Page evidence"],
+  ["elevenlabs", "◉", "ElevenLabs", "Voice in and out"],
+  ["supabase", "▤", "Supabase", "Reports"],
+];
+
 const FAQ: { q: string; a: string }[] = [
   {
     q: "Who holds the money while the work is in progress?",
@@ -65,24 +75,52 @@ export default function Home() {
       </section>
 
       <section className="built-with" aria-label="Built with">
-        <div className="bw-row">
-          {[
-            ["solana", "◎", "Solana", "Escrow program"],
-            ["usdc", "$", "USDC", "Settlement"],
-            ["anchor", "A", "Anchor", "Program framework"],
-            ["pollar", "@", "Pollar", "Email wallets"],
-            ["firecrawl", "F", "Firecrawl", "Page evidence"],
-            ["elevenlabs", "◉", "ElevenLabs", "Voice"],
-            ["supabase", "▤", "Supabase", "Reports"],
-          ].map(([slug, glyph, name, role]) => (
-            <div className="bw-item" key={name}>
-              <BrandIcon slug={slug} glyph={glyph} name={name} />
-              <div>
-                <b>{name}</b>
-                <span>{role}</span>
+        <div className="marquee">
+          <div className="marquee-track">
+            {[0, 1].map((copy) => (
+              <div className="bw-row" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+                {BUILT_WITH.map(([slug, glyph, name, role]) => (
+                  <div className="bw-item" key={name}>
+                    <BrandIcon slug={slug} glyph={glyph} name={name} />
+                    <div>
+                      <b>{name}</b>
+                      <span>{role}</span>
+                    </div>
+                  </div>
+                ))}
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="why" className="section">
+        <div className="section-head">
+          <span className="eyebrow">Why Signoff</span>
+          <h2>Student freelancing breaks on trust, not skill</h2>
+          <p>A student and a client who have never met both carry all the risk today. Signoff moves that risk into code.</p>
+        </div>
+        <div className="why-grid">
+          <div className="why-card">
+            <span className="why-label">Today</span>
+            <h3>Somebody has to go first</h3>
+            <ul>
+              <li>Students deliver and then chase payment, or work for free.</li>
+              <li>Clients pay up front and hope the work shows up.</li>
+              <li>Freelance platforms take a 10 to 20 percent cut and hold payouts for days.</li>
+              <li>Disputes come down to who argues longer.</li>
+            </ul>
+          </div>
+          <div className="why-card why-card--good">
+            <span className="why-label">With Signoff</span>
+            <h3>Nobody has to trust anybody</h3>
+            <ul>
+              <li>The money is locked on Solana before work starts.</li>
+              <li>&ldquo;Done&rdquo; is a written checklist both sides agreed to.</li>
+              <li>The review quotes the page for every item, and the proof is on-chain.</li>
+              <li>The student is paid in seconds, with only an email login.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
