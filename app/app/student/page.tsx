@@ -56,6 +56,8 @@ export default function StudentPage() {
     }
   }
 
+  const rampsMoved = !!corridors?.note?.includes("RAMPS_MOVED_TO_V3");
+
   return (
     <main className="stack" style={{ gap: 20, paddingTop: 20 }}>
       <h1 style={{ fontSize: 34 }}>Get paid for your work</h1>
@@ -91,7 +93,15 @@ export default function StudentPage() {
           <section className="card stack">
             <h3>Cash-out quotes</h3>
             <p className="small muted">Live Pollar quotes for Solana USDC. The demo uses test tokens.</p>
-            {corridors?.note && <div className="note note-warn small">{corridors.note}</div>}
+            {rampsMoved ? (
+              <div className="note small">
+                Pollar has moved cash-out to its new Ramps API (v3), which needs Pollar SDK 0.12. Signoff currently uses
+                SDK 0.11, so live quotes are paused here until that upgrade. Your balance and wallet are unaffected.
+              </div>
+            ) : (
+              corridors?.note && <div className="note note-warn small">{corridors.note}</div>
+            )}
+            {!rampsMoved && (
             <div className="row">
               <select
                 className="btn"
@@ -104,6 +114,7 @@ export default function StudentPage() {
               </select>
               <button className="btn" onClick={quote} disabled={!corridors?.list[pick]?.currency || Number(balance) <= 0}>Get live quote</button>
             </div>
+            )}
             {quoteErr && <div className="note note-bad small">{quoteErr}</div>}
             {quotes && quotes.length === 0 && <div className="small muted">No provider quoted this corridor right now.</div>}
             {quotes?.map((q, i) => (

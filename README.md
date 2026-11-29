@@ -90,7 +90,7 @@ Built for the **Dev3pack Global Hackathon** (Nov 27–29, 2026). Tracks: Best Ap
 | **Verifiable verdicts** | Criteria, evidence and the AI report are SHA-256 hashed on-chain and can be recomputed by anyone. |
 | **Manipulation defense** | Hidden instructions aimed at the reviewer are detected and fail the submission. |
 | **Human backstop** | Every approval opens a dispute window; an arbiter settles disputes. |
-| **Email wallets for students** | Pollar email login, automatic Solana wallet, no seed phrase, no gas, live cash-out quote. |
+| **Email wallets for students** | Pollar email login, automatic Solana wallet, no seed phrase, no gas, cash-out quotes (paused until the Pollar Ramps v3 upgrade). |
 | **Spoken verdicts** | "Hear verdict" reads the AI decision aloud with ElevenLabs. |
 
 ## How it works
@@ -216,6 +216,7 @@ The wrapper is ported from [Susunaku](https://github.com/thesithunyein/susunaku)
 | The Stellar wrapper used a constructor network option. | Enable Solana and wallet creation at login in the Pollar app; the constructor takes the publishable key. |
 | The port guessed the wallet chain from a string fragment. | Select the exact `SOLANA` wallet from `getWallets()`. |
 | The quote request omitted the chain and denomination. | Request a Solana off-ramp quote in crypto units and display the provider response. |
+| Pollar moved ramps to its v3 API (`SDK_RAMPS_MOVED_TO_V3`), which needs `@pollar/*` 0.12. | The panel detects this and shows a notice; moving to `quoteRamp` on SDK 0.12 is on the roadmap. |
 | Wallets and Solana were off by default in the dashboard. | Turned on Wallets, the Solana chain and Cash in/out for the app. |
 
 </details>

@@ -55,6 +55,7 @@ Problems found, diagnosed and fixed while building:
 | 6 | `Resolve` exceeded Solana's stack frame | Too many accounts on the stack | Boxed the large accounts; build is warning-free, 7/7 tests pass |
 | 7 | Node couldn't reach devnet from WSL | IPv6 DNS lookups stalled | `RES_OPTIONS=no-aaaa` for Node processes (documented in README) |
 | 8 | Logo tiles stuck on placeholders | Images loaded before React attached `onLoad` | Check `img.complete` on mount |
+| 9 | Cash-out panel showed `SDK_RAMPS_MOVED_TO_V3` | During the hackathon Pollar moved ramps to its v3 API, which needs `@pollar/*` 0.12 (`quoteRamp`); Signoff is on 0.11 | Detect the code and show a clear notice instead of a raw error; login, wallet and balances are unaffected. Upgrade to 0.12 is the next step |
 
 ### 3 · Proof of real usage
 <!-- FILL: a second real person, their own email login, paid once. Escrow + tx links. -->
