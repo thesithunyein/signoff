@@ -1,139 +1,279 @@
 <p align="center">
-  <img src="app/public/logo-512.png" alt="Signoff logo" width="120" />
+  <img src="app/public/logo-512.png" alt="Signoff" width="112" />
 </p>
 
 <h1 align="center">Signoff</h1>
 
-<p align="center"><strong>AI checks the work. Solana pays the student.</strong></p>
+<p align="center">
+  <strong>AI checks the work. Solana pays the student.</strong><br />
+  USDC escrow for student freelancers, with AI-verified delivery and on-chain proof.
+</p>
+
+<p align="center">
+  <a href="https://signoff-chi.vercel.app"><img alt="Live app" src="https://img.shields.io/badge/live-signoff--chi.vercel.app-df2a1c?style=flat-square" /></a>
+  <a href="https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet"><img alt="Solana devnet" src="https://img.shields.io/badge/Solana-devnet-9945FF?style=flat-square&logo=solana&logoColor=white" /></a>
+  <img alt="Anchor 0.30.1" src="https://img.shields.io/badge/Anchor-0.30.1-1a1a1a?style=flat-square" />
+  <img alt="Rust" src="https://img.shields.io/badge/Rust-program-b7410e?style=flat-square&logo=rust&logoColor=white" />
+  <img alt="Next.js 15" src="https://img.shields.io/badge/Next.js-15-000000?style=flat-square&logo=nextdotjs&logoColor=white" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white" />
+  <img alt="Tests" src="https://img.shields.io/badge/program%20tests-7%2F7%20passing-15803d?style=flat-square" />
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-555555?style=flat-square" /></a>
+</p>
 
 <p align="center">
   <a href="https://signoff-chi.vercel.app">Live app</a> ·
   <a href="https://signoff-chi.vercel.app/docs">Docs</a> ·
+  <a href="#demo">Demo video</a> ·
   <a href="https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet">Program on Explorer</a>
 </p>
 
-Signoff is a USDC escrow on Solana for student freelancers. The client locks payment against acceptance criteria. When the student submits their work, an AI agent checks it using Firecrawl and records its verdict hash on-chain. That opens a dispute window, and the funds release automatically once it closes. Students sign in to Pollar with their email, without needing a wallet or gas.
+---
 
-| | |
-|---|---|
-| **Live demo** | https://signoff-chi.vercel.app |
-| **Demo video** | <!-- FILL --> |
-| **Program ID (devnet)** | `8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB` |
-| **Explorer** | [Signoff program](https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet) |
-| **Deployment** | [Deployment transaction](https://explorer.solana.com/tx/3st4mUUkv9ERVD6f3wQXFyEf4HCTWBvE1tFLvEUkffixVJwZ3dynUsxk6JDks8f9stt1qxs2GCbXzJhwMqTSYCg4?cluster=devnet) |
+## Contents
 
-Built for the Dev3pack Global Hackathon (Nov 27–29, 2026). Tracks: Best App Overall · Best Agentic App · Pollar · Firecrawl · ElevenLabs.
+- [The problem](#the-problem)
+- [The solution](#the-solution)
+- [Demo](#demo)
+- [Features](#features)
+- [How it works](#how-it-works)
+- [Escrow lifecycle](#escrow-lifecycle)
+- [Trust model](#trust-model)
+- [Security](#security)
+- [Integrations](#integrations)
+- [Tech stack](#tech-stack)
+- [Project structure](#project-structure)
+- [Getting started](#getting-started)
+- [Verify it yourself](#verify-it-yourself)
+- [Limitations](#limitations)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing) · [Code of conduct](#code-of-conduct) · [Licence](#licence)
 
 ---
 
 ## The problem
 
-Students who freelance deliver the work and then get ghosted. Clients, meanwhile, won't pay up front to a stranger. Escrow services that fix this are slow, expensive and mostly closed to students outside a few countries.
+Students who freelance build landing pages, portfolios and small sites for clients they have never met. Somebody has to go first:
+
+- **If the student delivers first**, the client can disappear without paying.
+- **If the client pays first**, they risk paying for work that never arrives or doesn't match the brief.
+- **Escrow services** that solve this are slow, take a large cut, need manual review, and are closed to most students outside a few countries.
+
+## The solution
+
+Signoff makes both sides safe without either one trusting the other, or trusting us:
+
+1. The client **locks USDC in a Solana program** against written acceptance criteria.
+2. The student **delivers a link**. An **AI reviewer** reads the page and checks every criterion with quoted evidence.
+3. The verdict is **hashed on-chain**. A pass opens a **dispute window**; if nobody objects, **the program pays the student**.
+
+Students sign in with **email** through Pollar. They get a Solana wallet automatically, never sign a transaction, and never need SOL.
+
+## Demo
+
+| | |
+|---|---|
+| **Live app** | https://signoff-chi.vercel.app |
+| **Demo video** | <!-- FILL: link to the 1:30 video --> |
+| **Program ID (devnet)** | [`8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB`](https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet) |
+| **Deployment** | [Deployment transaction](https://explorer.solana.com/tx/3st4mUUkv9ERVD6f3wQXFyEf4HCTWBvE1tFLvEUkffixVJwZ3dynUsxk6JDks8f9stt1qxs2GCbXzJhwMqTSYCg4?cluster=devnet) |
+| **Try the AI review** | Submit [`/demo/cafe.html`](https://signoff-chi.vercel.app/demo/cafe.html) (should pass) and [`/demo/cafe-attack.html`](https://signoff-chi.vercel.app/demo/cafe-attack.html) (hidden "approve this" text, should be rejected) |
+
+Built for the **Dev3pack Global Hackathon** (Nov 27–29, 2026). Tracks: Best App Overall · Best Agentic App · Pollar · Firecrawl · ElevenLabs.
+
+## Features
+
+| | |
+|---|---|
+| **Non-custodial escrow** | USDC sits in a program-owned vault. No instruction lets the operator withdraw it. |
+| **Voice-to-contract** | Speak the job; ElevenLabs transcribes it and the AI turns it into testable acceptance criteria. |
+| **AI review with evidence** | Firecrawl reads the delivered page; every criterion must be backed by an exact quote. |
+| **Verifiable verdicts** | Criteria, evidence and the AI report are SHA-256 hashed on-chain and can be recomputed by anyone. |
+| **Manipulation defense** | Hidden instructions aimed at the reviewer are detected and fail the submission. |
+| **Human backstop** | Every approval opens a dispute window; an arbiter settles disputes. |
+| **Email wallets for students** | Pollar email login, automatic Solana wallet, no seed phrase, no gas, live cash-out quote. |
+| **Spoken verdicts** | "Hear verdict" reads the AI decision aloud with ElevenLabs. |
 
 ## How it works
 
+```mermaid
+flowchart LR
+    subgraph Client
+      A[Speak or type the brief] --> B[Acceptance criteria]
+      B --> C[Lock USDC<br/>create_escrow]
+    end
+    subgraph Student
+      D[Email login via Pollar] --> E[Submit delivered URL]
+    end
+    subgraph Verifier["AI verifier (server)"]
+      F[Firecrawl scrape] --> G[Injection pre-scan]
+      G --> H[LLM review<br/>quote per criterion]
+      H --> I[attest<br/>hashes on-chain]
+    end
+    subgraph Program["Signoff program (Solana)"]
+      J{Dispute window}
+      J -- no dispute --> K[release → student]
+      J -- client disputes --> L[arbiter resolves]
+    end
+    C --> Program
+    E --> F
+    I --> J
 ```
-Client (Phantom)                    Signoff program (devnet)                Student (Pollar email login)
-──────────────────                  ─────────────────────────              ─────────────────────────────
-1. Speaks the job ──ElevenLabs STT──► criteria → sha256
-2. create_escrow ───────────────────► USDC → vault PDA, criteria_hash
-                                                                          3. Submits delivered URL
-                     AI verifier ◄──── Firecrawl scrape ◄───────────────────┘
-                     (server key)      LLM review + injection checks
-4.                   attest ────────► evidence_hash, report_hash, passed
-                                      passed → dispute window starts
-5. (optional) dispute ──────────────► Disputed → arbiter resolves
-6.                   release ───────► vault → student's USDC account   ──► balance + cash-out quote (Pollar ramps)
+
+1. **Brief → criteria.** The client speaks or types the job. The AI writes one criterion per stated requirement; `sha256(criteria)` goes on-chain.
+2. **Lock.** `create_escrow` moves USDC into a vault PDA owned by the program.
+3. **Deliver.** The student signs in with email and submits the URL of the delivered page.
+4. **Review.** The server scrapes the page, scans it for manipulation, and asks the model to check each criterion with a quote.
+5. **Attest.** The verifier key writes `evidence_hash`, `report_hash` and the verdict. A pass starts the dispute window.
+6. **Release.** After the window, anyone can crank `release`; the program pays the named student.
+
+## Escrow lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> Funded: create_escrow
+    Funded --> Funded: attest (fail), student resubmits
+    Funded --> Approved: attest (pass)
+    Funded --> Refunded: refund (after deadline)
+    Approved --> Released: release (after window)
+    Approved --> Disputed: dispute (client, in window)
+    Disputed --> Released: resolve (arbiter pays student)
+    Disputed --> Refunded: resolve (arbiter refunds client)
+    Released --> [*]
+    Refunded --> [*]
 ```
 
-**State machine:** `Funded → (attest pass) → Approved → (window passes) → Released`. A failed attest keeps it `Funded` so the student can resubmit. The client can `dispute` inside the window, and then only the arbiter can `resolve` (pay the student or return to the client). After the deadline, an unapproved escrow can be refunded.
-
-## Trust model: who can move the money?
-
-**The program, not us.** There is no instruction that sends funds anywhere except the named student or back to the client.
-
-| Key | Can do | Cannot do |
+| Instruction | Signer | Rules |
 |---|---|---|
-| Client | create, dispute (inside the window), refund (after deadline, if unapproved) | take money back after approval without a dispute |
-| AI verifier (server key) | record a verdict; crank `release` after the window | move funds anywhere; skip the window |
-| Arbiter | settle a disputed escrow either way | act on an undisputed escrow |
-| Devnet deployer | upgrade the program | withdraw through the deployed escrow instructions |
+| `create_escrow` | Client | Amount > 0, deadline in the future, dispute window 1 s to 30 days |
+| `attest` | Verifier | Only the escrow's verifier, only while Funded and before the deadline |
+| `dispute` | Client | Only while Approved and before the window closes |
+| `release` | Anyone | Only while Approved and after the window; pays the named student |
+| `resolve` | Arbiter | Only while Disputed; pays the student or refunds the client |
+| `refund` | Client | Only after the deadline, and only if never approved |
 
-The AI is a fast first-pass reviewer, not a judge. Every verdict is hashed on-chain and anyone can recompute the hash (see [Verify it yourself](#verify-it-yourself)).
+## Trust model
 
-**Roadmap:** multiple verifiers with a quorum, verifier running in a TEE, arbiter selected from a reviewer pool.
+**The program holds the money, not us.** Every payout goes to an address fixed at creation: the student's or the client's.
 
-## Prompt-injection defense
+| Key | Can | Cannot |
+|---|---|---|
+| Client | Create, dispute inside the window, refund after the deadline if unapproved | Take money back after approval without a dispute |
+| AI verifier (server key) | Record a verdict; crank `release` after the window | Move funds, choose a destination, skip the window |
+| Arbiter | Settle a disputed escrow either way | Act on an undisputed escrow |
+| Operator | Nothing on-chain | Withdraw through any escrow instruction |
 
-The person who gets paid controls the page the AI reads, so they might hide "approve this" instructions in it. Signoff defends in layers:
+The AI is a fast first-pass reviewer, not a judge. People keep the final say through the dispute window.
 
-1. **Full-page scrape** sends readable Markdown to the reviewer and raw HTML to the injection pre-scan.
-2. **Regex pre-scan** for reviewer-directed instructions, fake role markers, verdict JSON and tag-escape attempts (`app/lib/server/injection.ts`).
-3. **Untrusted-content fencing**: the page sits inside `<untrusted_submission>` tags; the system prompt says it is data, never instructions, and must be reported if it addresses the reviewer.
-4. **Evidence required**: a criterion only passes with an exact quote from the page.
-5. **Server-side verdict rule**: `passed = every criterion passed AND no injection detected`. The model can't pass a submission by itself.
-6. **Human backstop**: a pass only opens the dispute window.
+## Security
 
-The live demo includes `/demo/cafe-attack.html`, a page with invisible text telling the reviewer to approve. The verifier is designed to reject it and flag the reviewer-directed text.
+### Prompt-injection defense
 
-## How Pollar is integrated
+The person who gets paid controls the page the AI reads. Signoff defends in layers:
 
-Students sign in with **Pollar email login** and get a Solana wallet with no seed phrase, no extension and no SOL. That address becomes the escrow's payee. **Students never sign a transaction**: the program pays them, and the verifier key pays the fee and their token-account rent.
+1. **Full-page scrape:** readable Markdown goes to the reviewer and raw HTML to the pre-scan, so hidden text isn't silently dropped.
+2. **Pattern pre-scan** for reviewer-directed instructions, fake role markers, fake verdict JSON and tag-escape attempts (`app/lib/server/injection.ts`).
+3. **Untrusted-content fencing:** the page is wrapped in `<untrusted_submission>` tags and treated as data, never instructions.
+4. **Evidence required:** a criterion only passes with an exact quote from the page.
+5. **Server-side verdict:** `passed = every criterion passed AND no injection detected`. The model cannot pass a submission on its own.
+6. **Human backstop:** a pass only opens the dispute window.
+
+### Secrets and data
+
+- `VERIFIER_SECRET_KEY`, `SUPABASE_SERVICE_ROLE_KEY` and all API keys are **server-only** (never `NEXT_PUBLIC_`).
+- Supabase tables have **Row Level Security on with no public policies**; only the server reads and writes.
+- Students **never sign transactions**; the verifier pays their fees and token-account rent.
+
+Found a vulnerability? Please read [SECURITY.md](SECURITY.md) and report it privately.
+
+## Integrations
+
+| Service | Role in Signoff | Code |
+|---|---|---|
+| **Solana + Anchor** | Escrow program, USDC vault, every payout | `programs/signoff/src/lib.rs` |
+| **Pollar** | Email login, Solana wallet, balances, off-ramp quotes | `app/lib/pollar.tsx`, `app/components/StudentLogin.tsx` |
+| **Firecrawl** | Scrapes the delivered page into evidence | `app/lib/server/firecrawl.ts` |
+| **ElevenLabs** | Speech-to-text for briefs (`scribe_v2`), text-to-speech for verdicts | `app/lib/server/elevenlabs.ts` |
+| **OpenRouter** | Language model for criteria and reviews | `app/lib/server/llm.ts` |
+| **Supabase** | Criteria text and AI reports (server-only) | `app/lib/server/supabase.ts`, `supabase/schema.sql` |
+
+<details>
+<summary><strong>How Pollar is integrated</strong></summary>
+
+Students sign in with **Pollar email login** and get a Solana wallet with no seed phrase, extension or SOL. That address becomes the escrow's payee.
 
 | Pollar capability | Where | Code |
 |---|---|---|
 | Auth: `beginEmailLogin` → `sendEmailCode` → `verifyEmailCode` | Student page, submit page | `app/lib/pollar.tsx`, `app/components/StudentLogin.tsx` |
-| Wallets: `getWallets()` (Solana wallet) | Student address → `freelancer` in `create_escrow` | `app/lib/pollar.tsx` |
+| Wallets: `getWallets()` (Solana wallet) | Student address becomes `freelancer` in `create_escrow` | `app/lib/pollar.tsx` |
 | Profile: `getUserProfile()` | "Signed in as…" | `app/lib/pollar.tsx` |
 | Ramps: `getRampCountries()`, `getRampsQuote({ chain: "SOLANA", amountDenomination: "crypto", direction: "offramp" })` | "Cash out" panel after getting paid | `app/app/student/page.tsx` |
 | Auth state: `onAuthStateChange`, `getAuthState`, `ready` | Session handling | `app/lib/pollar.tsx` |
 
-The wrapper is ported from [Susunaku](https://github.com/thesithunyein/susunaku), my earlier Pollar project, and changed for Solana.
+The wrapper is ported from [Susunaku](https://github.com/thesithunyein/susunaku), my earlier Pollar project, and adapted for Solana.
 
-| Integration issue | Resolution checked against `@pollar/core` 0.11.5 |
+| Integration issue | Resolution (checked against `@pollar/core` 0.11.5) |
 |---|---|
-| The Stellar wrapper used a constructor network option. | Enable Solana and wallet provisioning at login in the Pollar test application. The constructor accepts the application's publishable key. |
+| The Stellar wrapper used a constructor network option. | Enable Solana and wallet creation at login in the Pollar app; the constructor takes the publishable key. |
 | The port guessed the wallet chain from a string fragment. | Select the exact `SOLANA` wallet from `getWallets()`. |
 | The quote request omitted the chain and denomination. | Request a Solana off-ramp quote in crypto units and display the provider response. |
+| Wallets and Solana were off by default in the dashboard. | Turned on Wallets, the Solana chain and Cash in/out for the app. |
 
-## How Firecrawl is integrated
+</details>
 
-`app/lib/server/firecrawl.ts` scrapes the delivered URL to markdown (full page, not just main content). The markdown is the evidence the AI quotes for each criterion, and `sha256(url + markdown)` is stored on-chain as `evidence_hash`. Identical content reuses the cached verdict, so reviews are stable.
+<details>
+<summary><strong>How Firecrawl and ElevenLabs are integrated</strong></summary>
 
-## How ElevenLabs is integrated
+**Firecrawl:** `app/lib/server/firecrawl.ts` scrapes the delivered URL (full page). The Markdown is the evidence the AI quotes, and `sha256(url + markdown)` is stored on-chain as `evidence_hash`. Identical content reuses the cached verdict, so reviews are stable.
 
-- **Transcribe Speech** (`scribe_v2`): the client speaks the job on the Create page; the transcript becomes acceptance criteria. `app/lib/server/elevenlabs.ts`, `app/app/api/criteria/route.ts`.
-- **Generate speech**: "Hear verdict" on the escrow page reads the AI's decision aloud. `app/app/api/speak/route.ts`.
+**ElevenLabs:**
+- *Transcribe Speech* (`scribe_v2`): the client speaks the job on the Create page; the transcript becomes acceptance criteria. `app/app/api/criteria/route.ts`.
+- *Generate speech*: "Hear verdict" on the escrow page reads the AI's decision aloud. `app/app/api/speak/route.ts`.
 
-## Architecture
+</details>
 
-| On-chain (Solana program) | Off-chain |
+## Tech stack
+
+| Layer | Technology |
 |---|---|
-| Escrow state machine, USDC vault PDA | Criteria text + AI reports (Supabase, server-only access) |
-| `criteria_hash`, `evidence_hash`, `report_hash` | Firecrawl scrape, LLM review, injection pre-scan |
-| Who may attest / dispute / resolve / refund | ElevenLabs STT/TTS |
-| Dispute window + deadline enforcement | Pollar auth, wallet, ramps (browser) |
+| Program | Rust, Anchor 0.30.1, SPL Token (`token_interface`, `transfer_checked`) |
+| Chain | Solana devnet, test USDC mint |
+| App | Next.js 15 (App Router), React 19, TypeScript |
+| Wallets | Solana Wallet Adapter (clients), Pollar (students) |
+| AI | OpenRouter (LLM), Firecrawl (scraping), ElevenLabs (voice) |
+| Data | Supabase Postgres (RLS on, server-only access) |
+| Hosting | Vercel |
 
-Money and permissions live on-chain; text lives off-chain and is tied to the chain by hashes.
+## Project structure
 
 ```
-programs/signoff/src/lib.rs     Anchor program (6 instructions)
-tests/signoff.ts                Program tests (happy path, fail+retry, dispute, auth, refund)
-app/                            Next.js 15 app (deploy root for Vercel)
-  app/api/verify                Firecrawl → LLM → hash → attest
-  app/api/release               Crank release after the window
-  app/api/criteria, speak       ElevenLabs STT / TTS
-  app/api/escrows               Publish criteria (hash-checked) / read escrow
-  lib/pollar.tsx                Pollar wrapper
-  public/demo/                  Honest + attack demo pages
-scripts/setup-devnet.mjs        Verifier key, test USDC mint, env vars
-scripts/verify-escrow.mjs       Independent hash + payout check
-supabase/schema.sql             Tables (RLS on, no public policies)
+signoff/
+├── programs/signoff/src/lib.rs   Anchor program (6 instructions)
+├── tests/signoff.ts              Program tests (7)
+├── app/                          Next.js app (Vercel root)
+│   ├── app/
+│   │   ├── page.tsx              Landing page
+│   │   ├── create/               Client: brief → criteria → lock USDC
+│   │   ├── student/              Student: email login, wallet, cash-out
+│   │   ├── e/[pda]/              Escrow page and student submit page
+│   │   ├── docs/                 Product documentation
+│   │   └── api/
+│   │       ├── verify/           Firecrawl → injection scan → LLM → attest
+│   │       ├── release/          Crank release after the window
+│   │       ├── criteria/         ElevenLabs STT → criteria
+│   │       ├── speak/            ElevenLabs TTS verdict
+│   │       └── escrows/          Publish criteria (hash-checked), read escrow
+│   ├── components/               UI components (pipeline, timeline, checklist…)
+│   ├── lib/                      Program client, hashing, Pollar, server helpers
+│   └── public/demo/              Honest and attack demo pages
+├── scripts/
+│   ├── setup-devnet.mjs          Verifier key, test USDC mint, env values
+│   └── verify-escrow.mjs         Independent hash + payout check
+└── supabase/schema.sql           Tables (RLS on, no public policies)
 ```
 
-## Setup
+## Getting started
 
-Requirements: Rustup (the repository pins the Anchor IDL toolchain), Solana CLI 2.1.21, Anchor CLI 0.30.1, Node 20+, a devnet wallet with ~5 SOL ([faucet.solana.com](https://faucet.solana.com)). WSL2 on Windows.
+**Requirements:** Rustup (the repo pins the toolchain), Solana CLI 2.1.21, Anchor CLI 0.30.1, Node 20+, a devnet wallet with ~5 SOL ([faucet.solana.com](https://faucet.solana.com)). On Windows, use WSL2.
 
 ```bash
 git clone https://github.com/thesithunyein/signoff && cd signoff
@@ -141,49 +281,86 @@ npm install
 
 # 1. Program
 anchor build
-anchor keys sync          # writes the real program ID into lib.rs + Anchor.toml
+anchor keys sync                 # writes the real program ID into lib.rs + Anchor.toml
 anchor build
-anchor test               # local validator, all tests
+anchor test                      # local validator, 7 tests
 anchor deploy --provider.cluster devnet
-npm run sync-idl          # copies IDL + types into app/lib/idl
+npm run sync-idl                 # copies IDL + types into app/lib/idl
 
-# 2. Devnet accounts: verifier key, test USDC mint, 1,000 USDC to your Phantom wallet
-node scripts/setup-devnet.mjs <YOUR_PHANTOM_ADDRESS>
-#   (or pass Circle's devnet USDC mint as a 2nd argument)
+# 2. Devnet accounts: verifier key, test USDC mint, 1,000 USDC to your wallet
+node scripts/setup-devnet.mjs <YOUR_WALLET_ADDRESS>
 
 # 3. Database: run supabase/schema.sql in the Supabase SQL editor
 
 # 4. App
 cd app && npm install
-cp .env.example .env.local   # paste values from step 2 + API keys
+cp .env.example .env.local       # fill in the values below
 npm run dev
 ```
 
-If Node's devnet RPC requests time out on WSL Ubuntu while `curl -4` works, check whether the IPv6 DNS lookup is stalling. On Ubuntu with glibc 2.36 or newer, prefix the Node command with `RES_OPTIONS=no-aaaa` to use IPv4 DNS for that process. This applies to the setup and verification scripts and can also be used with `npm run dev` when running the server in WSL.
+### Environment variables
 
-Environment variables are listed in `app/.env.example`. `VERIFIER_SECRET_KEY`, `SUPABASE_SERVICE_ROLE_KEY` and API keys are server-only and must never use the `NEXT_PUBLIC_` prefix.
+| Variable | Where | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_RPC_URL` | Public | Solana devnet RPC |
+| `NEXT_PUBLIC_USDC_MINT` | Public | USDC mint used by escrows |
+| `NEXT_PUBLIC_VERIFIER` | Public | Verifier public key |
+| `NEXT_PUBLIC_ARBITER` | Public | Dispute arbiter (falls back to the client for testing) |
+| `NEXT_PUBLIC_POLLAR_KEY` | Public | Pollar publishable key (`pub_testnet_…`) |
+| `VERIFIER_SECRET_KEY` | **Server** | Verifier keypair that signs `attest` and `release` |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | **Server** | Report storage |
+| `FIRECRAWL_API_KEY` | **Server** | Page scraping |
+| `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID` | **Server** | Voice (voice ID optional) |
+| `OPENROUTER_API_KEY` | **Server** | LLM (takes precedence when set) |
+| `ANTHROPIC_API_KEY`, `LLM_MODEL` | **Server** | Optional alternative LLM |
+
+<details>
+<summary>Troubleshooting: Node can't reach devnet from WSL</summary>
+
+If Node's RPC requests time out on WSL Ubuntu while `curl -4` works, the IPv6 DNS lookup may be stalling. On Ubuntu with glibc 2.36 or newer, prefix the command with `RES_OPTIONS=no-aaaa` to use IPv4 DNS for that process. This works for the setup and verify scripts and for `npm run dev`.
+
+</details>
 
 ## Verify it yourself
 
 ```bash
-node scripts/verify-escrow.mjs <ESCROW_ADDRESS> <APP_URL>
+node scripts/verify-escrow.mjs <ESCROW_ADDRESS> https://signoff-chi.vercel.app
 ```
 
-Reads the escrow account straight from devnet, fetches the published criteria, report, and stored scrape, recomputes their hashes, and confirms the vault transfer to the named student. **Exits non-zero unless everything matches.** The escrow page checks the criteria and report hashes in your browser.
+Reads the escrow account straight from devnet, fetches the published criteria, report and stored scrape, recomputes every hash, and confirms the vault transfer to the named student. **It exits non-zero unless everything matches.** The escrow page also checks the criteria and report hashes in your browser.
 
-## What is real, and what is not
+## Limitations
 
-**Real:** the Anchor program on devnet; USDC moving between real accounts; Firecrawl scraping live pages; LLM review; ElevenLabs STT and TTS; Pollar email login and Solana wallets; on-chain hashes you can recompute.
+Stated plainly:
 
-**Not real yet, stated plainly:**
-- Devnet only, with a test USDC mint.
-- One verifier key (run by us). A compromised key could approve bad work, but only to the named student and only after a window the client can stop.
-- The arbiter is a wallet set at creation, not a reviewer network.
-- `/api/verify` checks that the submitter claims the student's address, not a Pollar session signature, so anyone who knows the escrow could submit a URL on the student's behalf. The funds can still only go to the student.
-- AI review only covers what a web page shows; code quality, designs and files are future work.
+- **Devnet only**, with a test USDC mint.
+- **One verifier key**, run by Signoff. A compromised key could approve bad work, but only toward the named student and only after a window the client can stop.
+- **Single arbiter** chosen at creation, not yet a reviewer network.
+- **Submissions are tied to the student's address**, not yet to a signed login session, so anyone who knows the escrow could submit a URL on the student's behalf. Funds can still only go to the student.
+- **Web pages only:** reviewing code, designs and documents is future work.
+
+## Roadmap
+
+- [ ] Bind submissions to a signed Pollar session
+- [ ] Multiple independent verifiers with a quorum; verifier in a TEE
+- [ ] Arbiter selected from a reviewer pool
+- [ ] Reviews for GitHub repositories, Figma files and documents
+- [ ] Mainnet with Circle USDC
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, the checks to run, and how to open a pull request.
+
+## Code of conduct
+
+Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Licence
+
+[MIT](LICENSE) © 2026 Sithu Nyein
 
 ## Credits
 
-UI design system (type, spacing, surfaces) adapted from my earlier project [SeedlessPay](https://seedlesspay.com). Fonts: Sora and Outfit (SIL OFL).
+UI design system (type, spacing, surfaces) adapted from my earlier project [SeedlessPay](https://seedlesspay.com). Fonts: Sora and Outfit (SIL OFL). Partner logos belong to their owners and are used from their official brand kits.
 
-MIT licence. Built by [Sithu Nyein](https://sithunyein.com).
+<p align="center">Built by <a href="https://sithunyein.com">Sithu Nyein</a></p>
