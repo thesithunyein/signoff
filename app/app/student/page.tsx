@@ -132,14 +132,16 @@ export default function StudentPage() {
             {quotes?.quotes.map((q, i) => (
               <div key={i} className="quote-row">
                 <div>
-                  <div className="quote-out">{Number(q.amountOut).toLocaleString(undefined, { maximumFractionDigits: 2 })} {q.currency}</div>
+                  <div className="quote-out">{Number(q.amountOut).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {q.currency}</div>
                   <div className="small muted">for {Number(q.amountIn).toLocaleString(undefined, { maximumFractionDigits: 2 })} USDC{i === 0 ? " · best rate" : ""}</div>
                 </div>
                 <div className="small muted" style={{ textAlign: "right" }}>
                   <div>{q.legs.map((l) => LEG[l] ?? l.toLowerCase()).join(" → ")}</div>
                   <div>
-                    {eta(q.etaSeconds) ?? ""}
-                    {q.fees.length ? ` · fees ${q.fees.map((f) => `${f.amount} ${f.currency}`).join(" + ")}` : ""}
+                    {[
+                      eta(q.etaSeconds),
+                      q.fees.length ? `fees ${q.fees.map((f) => `${f.amount} ${f.currency}`).join(" + ")}` : null,
+                    ].filter(Boolean).join(" · ")}
                   </div>
                 </div>
               </div>
