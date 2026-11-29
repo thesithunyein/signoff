@@ -7,9 +7,23 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 const PROGRAM_ID = "8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://signoff.sithunyein.com"),
   title: "Signoff · AI checks the work. Solana pays the student.",
   description:
     "USDC escrow for student freelancers. An AI reviewer checks the delivered work, the verdict is hashed on-chain, and the program releases payment after a dispute window.",
+  applicationName: "Signoff",
+  openGraph: {
+    type: "website",
+    url: "https://signoff.sithunyein.com",
+    siteName: "Signoff",
+    title: "Signoff · AI checks the work. Solana pays the student.",
+    description: "USDC escrow for student freelancers, with AI-verified delivery and on-chain proof.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Signoff · AI checks the work. Solana pays the student.",
+    description: "USDC escrow for student freelancers, with AI-verified delivery and on-chain proof.",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

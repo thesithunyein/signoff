@@ -1,6 +1,6 @@
 # Signoff — escrow where AI checks the work and code holds the money
 
-**Live:** <!-- FILL --> · **Code:** https://github.com/thesithunyein/signoff · **Video (1:30):** <!-- FILL -->
+**Live:** https://signoff.sithunyein.com · **Code:** https://github.com/thesithunyein/signoff · **Video (1:30):** <!-- FILL -->
 **Built on:** Solana (Anchor program, devnet) · Pollar (`@pollar/core`) · Firecrawl · ElevenLabs · Supabase
 **Program ID (devnet):** [`8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB`](https://explorer.solana.com/address/8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB?cluster=devnet)
 **Deployment:** [Deployment transaction](https://explorer.solana.com/tx/3st4mUUkv9ERVD6f3wQXFyEf4HCTWBvE1tFLvEUkffixVJwZ3dynUsxk6JDks8f9stt1qxs2GCbXzJhwMqTSYCg4?cluster=devnet)
@@ -42,7 +42,19 @@ student ATA  0.000000 → 25.000000
 
 ### 2 · SDK integration quality
 Pollar: email OTP auth, Solana wallet from `getWallets()`, profile, ramp corridors and live off-ramp quotes. See README → "How Pollar is integrated".
-See the README integration table for the installed SDK's network configuration, wallet selection, and Solana quote parameters.
+
+Problems found, diagnosed and fixed while building:
+
+| # | Problem | Diagnosis | Fix |
+|---|---|---|---|
+| 1 | Student login created no wallet | Wallets and the Solana chain were off by default in the Pollar app | Turned on Wallets (created at login), Solana, and Cash in/out in the dashboard |
+| 2 | Wallet lookup ported from Stellar | The Stellar wrapper matched the chain loosely | Select the exact `SOLANA` wallet from `getWallets()` (checked against `@pollar/core` 0.11.5 types) |
+| 3 | Off-ramp quote request incomplete | Chain and denomination were missing | `getRampsQuote({ chain: "SOLANA", amountDenomination: "crypto", direction: "offramp" })` |
+| 4 | AI invented requirements | The criteria prompt let the model add a phone number and a `<button>` the brief never asked for | Prompt keeps one criterion per stated requirement, checkable from page text |
+| 5 | Free model sometimes returned nothing | The free OpenRouter router picks a different model per call | Retry empty replies, 429s and 5xx up to 3 times |
+| 6 | `Resolve` exceeded Solana's stack frame | Too many accounts on the stack | Boxed the large accounts; build is warning-free, 7/7 tests pass |
+| 7 | Node couldn't reach devnet from WSL | IPv6 DNS lookups stalled | `RES_OPTIONS=no-aaaa` for Node processes (documented in README) |
+| 8 | Logo tiles stuck on placeholders | Images loaded before React attached `onLoad` | Check `img.complete` on mount |
 
 ### 3 · Proof of real usage
 <!-- FILL: a second real person, their own email login, paid once. Escrow + tx links. -->
@@ -53,7 +65,7 @@ One sentence: **AI checks the work. Solana pays the student.**
 ---
 
 ## What is real, and what is not
-See README → "What is real, and what is not".
+See README → [Limitations](https://github.com/thesithunyein/signoff#limitations).
 
 ## Next, in order
 1. Bind submissions to a signed Pollar session, not just the student's address.

@@ -2,7 +2,7 @@
 // criteria and AI report. Exits non-zero unless everything matches.
 //   node scripts/verify-escrow.mjs <escrow_address> <app_url>
 // Example:
-//   node scripts/verify-escrow.mjs 7xK…abc https://signoff.vercel.app
+//   node scripts/verify-escrow.mjs 7xK…abc https://signoff.sithunyein.com
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { Connection, PublicKey } from "@solana/web3.js";
