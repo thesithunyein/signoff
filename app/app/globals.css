@@ -35,6 +35,15 @@
   --warn: #f5c15a;
   --warn-dim: rgba(245, 193, 90, 0.12);
   --nav-bg: rgba(4, 6, 5, 0.72);
+  --card-bg: linear-gradient(180deg, rgba(18, 26, 23, 0.72), rgba(11, 16, 14, 0.72));
+  --input-bg: rgba(4, 6, 5, 0.7);
+  --float-bg: rgba(11, 16, 14, .82);
+  --grid-line: rgba(190, 255, 210, 0.035);
+  --aurora-1: rgba(155, 242, 43, 0.16);
+  --aurora-2: rgba(18, 184, 184, 0.14);
+  --aurora-3: rgba(46, 227, 111, 0.10);
+  --em-grad: var(--grad);
+  --code-bg: #070a09;
   --card-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7);
   --glow: 0 0 0 1px rgba(70, 232, 138, 0.25), 0 20px 60px -20px rgba(46, 227, 111, 0.45);
   --sans: "Outfit", "Avenir Next", "Segoe UI", system-ui, sans-serif;
@@ -61,9 +70,9 @@ body {
 body::before {
   content: ""; position: fixed; inset: -20vmax; z-index: -2; pointer-events: none;
   background:
-    radial-gradient(38vmax 30vmax at 78% 8%, rgba(155, 242, 43, 0.16), transparent 60%),
-    radial-gradient(34vmax 28vmax at 12% 30%, rgba(18, 184, 184, 0.14), transparent 62%),
-    radial-gradient(30vmax 26vmax at 60% 95%, rgba(46, 227, 111, 0.10), transparent 60%);
+    radial-gradient(38vmax 30vmax at 78% 8%, var(--aurora-1), transparent 60%),
+    radial-gradient(34vmax 28vmax at 12% 30%, var(--aurora-2), transparent 62%),
+    radial-gradient(30vmax 26vmax at 60% 95%, var(--aurora-3), transparent 60%);
   filter: blur(10px);
   animation: aurora 22s ease-in-out infinite alternate;
 }
@@ -71,8 +80,8 @@ body::before {
 body::after {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background-image:
-    linear-gradient(rgba(190, 255, 210, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(190, 255, 210, 0.035) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 56px 56px;
   -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, #000 30%, transparent 80%);
   mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, #000 30%, transparent 80%);
@@ -124,7 +133,7 @@ h2 { font-size: 24px; line-height: 1.2; letter-spacing: -0.03em; }
 h3 { font-size: 17px; font-weight: 500; letter-spacing: -0.02em; }
 h1 em, h2 em, .grad-text {
   font-style: normal;
-  background: var(--grad); background-size: 200% 100%;
+  background: var(--em-grad); background-size: 200% 100%;
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent; color: var(--accent);
   animation: gradShift 8s ease-in-out infinite alternate;
@@ -139,13 +148,13 @@ p { margin: 0; line-height: 1.6; }
 .big {
   font-family: var(--display); font-size: 48px; font-weight: 600; letter-spacing: -0.045em; line-height: 1;
   font-variant-numeric: tabular-nums;
-  background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  background: var(--em-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 
 /* Layout */
 .card {
   position: relative;
-  background: linear-gradient(180deg, rgba(18, 26, 23, 0.72), rgba(11, 16, 14, 0.72));
+  background: var(--card-bg);
   border: 1px solid var(--line); border-radius: var(--radius); padding: 26px;
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s, box-shadow .35s;
@@ -196,7 +205,7 @@ select.btn option { background: var(--ink-2); }
 label { display: block; margin-bottom: 6px; font-size: 14px; color: var(--muted); }
 input, textarea {
   width: 100%; height: 48px; padding: 0 14px; border-radius: 14px;
-  border: 1px solid var(--line-2); background: rgba(4, 6, 5, 0.7); color: var(--paper);
+  border: 1px solid var(--line-2); background: var(--input-bg); color: var(--paper);
   font: inherit; font-size: 16px; transition: border-color .2s, box-shadow .2s;
 }
 textarea { height: auto; min-height: 100px; padding: 12px 14px; resize: vertical; }
@@ -302,7 +311,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
 /* Floating escrow card in the scene */
 .float-card {
   position: absolute; right: 0; bottom: 2%; width: 240px; padding: 16px 18px; border-radius: 18px;
-  background: rgba(11, 16, 14, .82); border: 1px solid rgba(70,232,138,.28);
+  background: var(--float-bg); border: 1px solid rgba(70,232,138,.28);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   box-shadow: var(--card-shadow), 0 0 40px -12px rgba(46,227,111,.5);
   transform: rotateY(-16deg) rotateX(8deg); transform-style: preserve-3d;
@@ -441,7 +450,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
 .docs-body ul, .docs-body ol { padding-left: 20px; display: grid; gap: 6px; margin: 12px 0; }
 .docs-body strong { color: var(--paper); font-weight: 500; }
 .docs-body code { font-family: var(--mono); font-size: .86em; background: rgba(70,232,138,.08); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; color: var(--paper); }
-.docs-body pre { background: #070a09; border: 1px solid var(--line-2); border-radius: 14px; padding: 16px 18px; overflow-x: auto; font-size: 13px; line-height: 1.6; margin: 14px 0; }
+.docs-body pre { background: var(--code-bg); border: 1px solid var(--line-2); border-radius: 14px; padding: 16px 18px; overflow-x: auto; font-size: 13px; line-height: 1.6; margin: 14px 0; }
 .docs-body pre code { background: none; border: 0; padding: 0; }
 .table-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--line-2); border-radius: 14px; }
 .docs-body table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -470,3 +479,55 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
 .bw-icon img { width: 32px; height: 32px; object-fit: contain; }
 .bw-item div b { display: block; font: 600 14px var(--display); letter-spacing: -0.02em; }
 .bw-item div span { display: block; font-size: 12px; color: var(--faint); line-height: 1.3; }
+
+/* Light theme (toggle in the nav; dark is the default brand look) */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink: #f5f8f6;
+  --ink-2: #ffffff;
+  --ink-3: #eaf0ec;
+  --line: rgba(8, 40, 22, 0.09);
+  --line-2: rgba(8, 40, 22, 0.16);
+  --paper: #0b1711;
+  --muted: #4a5f54;
+  --faint: #6c8076;
+  --accent: #0f9a52;
+  --accent-dim: rgba(15, 154, 82, 0.12);
+  --good: #0f9a52;
+  --good-dim: rgba(15, 154, 82, 0.1);
+  --bad: #d93b3b;
+  --bad-dim: rgba(217, 59, 59, 0.08);
+  --warn: #b7791f;
+  --warn-dim: rgba(183, 121, 31, 0.1);
+  --nav-bg: rgba(245, 248, 246, 0.8);
+  --card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(250, 252, 251, 0.88));
+  --input-bg: #ffffff;
+  --float-bg: rgba(255, 255, 255, 0.9);
+  --grid-line: rgba(8, 60, 30, 0.05);
+  --aurora-1: rgba(155, 242, 43, 0.22);
+  --aurora-2: rgba(18, 184, 184, 0.16);
+  --aurora-3: rgba(46, 227, 111, 0.14);
+  --em-grad: linear-gradient(125deg, #5aae0c 0%, #13a956 50%, #0b8c8c 100%);
+  --code-bg: #0b1310;
+  --card-shadow: 0 30px 60px -30px rgba(8, 40, 22, 0.25);
+  --glow: 0 0 0 1px rgba(15, 154, 82, 0.25), 0 20px 50px -24px rgba(15, 154, 82, 0.35);
+}
+:root[data-theme="light"] .card { box-shadow: 0 1px 2px rgba(8, 40, 22, .04); }
+:root[data-theme="light"] .docs-body pre, :root[data-theme="light"] .docs-body pre code { color: #e6efe9; }
+:root[data-theme="light"] .pill-accent { color: #4f8f0a; border-color: rgba(79,143,10,.35); background: rgba(155,242,43,.14); }
+:root[data-theme="light"] .scene-logo { filter: drop-shadow(0 18px 30px rgba(15,154,82,.35)); }
+:root[data-theme="light"] .orbit { border-color: rgba(15,154,82,.25); }
+:root[data-theme="light"] .btn { background: rgba(255,255,255,.7); }
+:root[data-theme="light"] .btn-primary { background: var(--grad); }
+:root[data-theme="light"] .btn:hover:not(.btn-primary) { background: #fff; }
+:root[data-theme="light"] ::selection { background: rgba(15,154,82,.2); }
+html { transition: background-color .3s ease; }
+
+/* Theme toggle */
+.theme-toggle {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; cursor: pointer;
+  border: 0; background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line-2);
+  transition: color .2s, background .2s, transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.theme-toggle:hover { color: var(--paper); background: var(--accent-dim); transform: rotate(-20deg); }
+.theme-toggle svg { width: 18px; height: 18px; }

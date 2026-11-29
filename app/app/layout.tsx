@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 import { Providers } from "./providers";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const PROGRAM_ID = "8omCBidmUa7v5THsYmVsYdjrBsXJ1ZCfEy1xdcEcGPTB";
 
@@ -13,7 +14,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <head>
+        {/* Apply the saved theme before first paint so there is no flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var t=localStorage.getItem('signoff-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}",
+          }}
+        />
+      </head>
       <body>
         <Providers>
           <nav className="nav">
@@ -28,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link className="nav-hide-sm" href="/docs">Docs</Link>
                 <Link className="nav-hide-sm" href="/#faq">FAQ</Link>
                 <Link href="/student">I&apos;m a student</Link>
+                <ThemeToggle />
                 <Link className="btn btn-primary" href="/create">Hire a student</Link>
               </div>
             </div>
