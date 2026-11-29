@@ -1101,3 +1101,8 @@ body::before { filter: blur(30px); }
 .why-card--good li { color: var(--paper); }
 .why-card--good li::before { content: "✓"; color: var(--good); background: var(--good-dim); }
 @media (max-width: 760px) { .why-grid { grid-template-columns: 1fr; } }
+
+/* Marquee: keep the strip inside the page and loop over two identical halves */
+.built-with { min-width: 0; max-width: 100%; overflow: hidden; }
+.marquee { width: 100%; max-width: 100%; min-width: 0; }
+.marquee-track { animation-duration: 64s; }

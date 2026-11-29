@@ -77,8 +77,9 @@ export default function Home() {
       <section className="built-with" aria-label="Built with">
         <div className="marquee">
           <div className="marquee-track">
-            {[0, 1].map((copy) => (
-              <div className="bw-row" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+            {/* Four copies: two identical halves, each wider than any screen, so the loop never shows a gap. */}
+            {[0, 1, 2, 3].map((copy) => (
+              <div className="bw-row" key={copy} aria-hidden={copy > 0 ? true : undefined}>
                 {BUILT_WITH.map(([slug, glyph, name, role]) => (
                   <div className="bw-item" key={name}>
                     <BrandIcon slug={slug} glyph={glyph} name={name} />
