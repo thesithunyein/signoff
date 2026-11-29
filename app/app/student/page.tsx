@@ -5,7 +5,7 @@ import { PublicKey } from "@solana/web3.js";
 import { getAccount, getAssociatedTokenAddressSync } from "@solana/spl-token";
 import { useConnection } from "@solana/wallet-adapter-react";
 import { StudentLogin } from "@/components/StudentLogin";
-import { usePollar, type RampCorridor, type RampQuoteView } from "@/lib/pollar";
+import { usePollar, type RampCorridor, type RampQuoteResult } from "@/lib/pollar";
 import { fmtUsdc, usdcMint } from "@/lib/config";
 
 export default function StudentPage() {
@@ -15,7 +15,8 @@ export default function StudentPage() {
   const [copied, setCopied] = useState(false);
   const [corridors, setCorridors] = useState<{ list: RampCorridor[]; live: boolean; note: string | null } | null>(null);
   const [pick, setPick] = useState(0);
-  const [quotes, setQuotes] = useState<RampQuoteView[] | null>(null);
+  const [quotes, setQuotes] = useState<RampQuoteResult | null>(null);
+  const [quoting, setQuoting] = useState(false);
   const [quoteErr, setQuoteErr] = useState<string | null>(null);
 
   // Balance read straight from the chain: the student's USDC token account.
@@ -46,17 +47,26 @@ export default function StudentPage() {
   async function quote() {
     const c = corridors?.list[pick];
     const amount = Number(balance) / 1e6;
-    if (!c?.currency || amount <= 0) return;
+    if (!c || amount <= 0) return;
     setQuoteErr(null);
     setQuotes(null);
+    setQuoting(true);
     try {
-      setQuotes(await quoteOfframp({ country: c.code, currency: c.currency, amount }));
+      setQuotes(await quoteOfframp(c, amount));
     } catch (e) {
       setQuoteErr(e instanceof Error ? e.message : "Quote failed");
+    } finally {
+      setQuoting(false);
     }
   }
 
-  const rampsMoved = !!corridors?.note?.includes("RAMPS_MOVED_TO_V3");
+  const LEG: Record<string, string> = {
+    PROVIDER_OFFRAMP: "pay out",
+    PROVIDER_ONRAMP: "pay in",
+    SWAP: "swap",
+    BRIDGE: "bridge",
+  };
+  const eta = (s: number | null) => (s === null ? null : s < 3600 ? `~${Math.max(1, Math.round(s / 60))} min` : `~${Math.round(s / 3600)} h`);
 
   return (
     <main className="stack" style={{ gap: 20, paddingTop: 20 }}>
@@ -94,38 +104,44 @@ export default function StudentPage() {
           </section>
 
           <section className="card stack">
-            <h3>Cash-out quotes</h3>
-            <p className="small muted">Live Pollar quotes for Solana USDC. The demo uses test tokens.</p>
-            {rampsMoved ? (
-              <div className="note small">
-                Pollar has moved cash-out to its new Ramps API (v3), which needs Pollar SDK 0.12. Signoff currently uses
-                SDK 0.11, so live quotes are paused here until that upgrade. Your balance and wallet are unaffected.
+            <h3>Cash out</h3>
+            <p className="small muted">
+              Live quotes from Pollar Ramps for turning your Solana USDC into local money. This demo pays in test USDC, so it shows
+              prices only and never places an order.
+            </p>
+            {corridors?.note && <div className="note note-warn small">{corridors.note}</div>}
+            {!corridors && <div className="small muted"><span className="spinner" /> Loading cash-out routes…</div>}
+            {!!corridors?.list.length && (
+              <div className="row">
+                <select className="btn" value={pick} onChange={(e) => { setPick(Number(e.target.value)); setQuotes(null); }}>
+                  {corridors.list.map((c, i) => (
+                    <option key={c.key} value={i}>{c.country} · {c.currency} · {c.rail.replace("_", " ").toLowerCase()}</option>
+                  ))}
+                </select>
+                <button className="btn" onClick={quote} disabled={quoting || Number(balance) <= 0}>
+                  {quoting ? <><span className="spinner" /> Getting quotes…</> : Number(balance) > 0 ? `Quote ${fmtUsdc(balance ?? "0")} USDC` : "No balance to quote yet"}
+                </button>
               </div>
-            ) : (
-              corridors?.note && <div className="note note-warn small">{corridors.note}</div>
-            )}
-            {!rampsMoved && (
-            <div className="row">
-              <select
-                className="btn"
-                value={pick}
-                onChange={(e) => setPick(Number(e.target.value))}
-              >
-                {(corridors?.list ?? []).map((c, i) => (
-                  <option key={c.code} value={i}>{c.code} · {c.currency ?? "?"}</option>
-                ))}
-              </select>
-              <button className="btn" onClick={quote} disabled={!corridors?.list[pick]?.currency || Number(balance) <= 0}>Get live quote</button>
-            </div>
             )}
             {quoteErr && <div className="note note-bad small">{quoteErr}</div>}
-            {quotes && quotes.length === 0 && <div className="small muted">No provider quoted this corridor right now.</div>}
-            {quotes?.map((q, i) => (
-              <div key={i} className="row small" style={{ justifyContent: "space-between" }}>
-                <span>{q.provider} · {q.rail}{q.recommended ? " · recommended" : ""}</span>
-                <span className="muted">
-                  {q.rate !== null ? `rate ${q.rate}` : ""} {q.fee !== null ? `· fee ${q.fee} ${q.feeCurrency ?? ""}` : ""} {q.estimatedTime ?? ""}
-                </span>
+            {quotes && quotes.quotes.length === 0 && (
+              <div className="note small">
+                No provider quoted this route right now.{quotes.rejected[0] ? ` Pollar says: ${quotes.rejected[0]}` : ""}
+              </div>
+            )}
+            {quotes?.quotes.map((q, i) => (
+              <div key={i} className="quote-row">
+                <div>
+                  <div className="quote-out">{Number(q.amountOut).toLocaleString(undefined, { maximumFractionDigits: 2 })} {q.currency}</div>
+                  <div className="small muted">for {Number(q.amountIn).toLocaleString(undefined, { maximumFractionDigits: 2 })} USDC{i === 0 ? " · best rate" : ""}</div>
+                </div>
+                <div className="small muted" style={{ textAlign: "right" }}>
+                  <div>{q.legs.map((l) => LEG[l] ?? l.toLowerCase()).join(" → ")}</div>
+                  <div>
+                    {eta(q.etaSeconds) ?? ""}
+                    {q.fees.length ? ` · fees ${q.fees.map((f) => `${f.amount} ${f.currency}`).join(" + ")}` : ""}
+                  </div>
+                </div>
               </div>
             ))}
           </section>

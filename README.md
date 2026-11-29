@@ -106,7 +106,7 @@ A review takes 20 to 90 seconds on the free model. The client needs devnet SOL f
 | **Verifiable verdicts** | Criteria, evidence and the AI report are SHA-256 hashed on-chain and can be recomputed by anyone. |
 | **Manipulation defense** | Hidden instructions aimed at the reviewer are detected and fail the submission. |
 | **Human backstop** | Every approval opens a dispute window; an arbiter settles disputes. |
-| **Email wallets for students** | Pollar email login, automatic Solana wallet, no seed phrase, no gas, cash-out quotes (paused until the Pollar Ramps v3 upgrade). |
+| **Email wallets for students** | Pollar email login, automatic Solana wallet, no seed phrase, no gas, live cash-out quotes through Pollar Ramps v3. |
 | **Spoken verdicts** | "Hear verdict" reads the AI decision aloud with ElevenLabs. |
 
 ## How it works
@@ -222,17 +222,17 @@ Students sign in with **Pollar email login** and get a Solana wallet with no see
 | Auth: `beginEmailLogin` → `sendEmailCode` → `verifyEmailCode` | Student page, submit page | `app/lib/pollar.tsx`, `app/components/StudentLogin.tsx` |
 | Wallets: `getWallets()` (Solana wallet) | Student address becomes `freelancer` in `create_escrow` | `app/lib/pollar.tsx` |
 | Profile: `getUserProfile()` | "Signed in as…" | `app/lib/pollar.tsx` |
-| Ramps: `getRampCountries()`, `getRampsQuote({ chain: "SOLANA", amountDenomination: "crypto", direction: "offramp" })` | "Cash out" panel after getting paid | `app/app/student/page.tsx` |
+| Ramps v3: `getRampRoutes("OFFRAMP")` → Solana USDC routes, `quoteRamp({ direction: "OFFRAMP", fiat, asset, amount: { value, denomination: "in" } })` | "Cash out" panel after getting paid | `app/app/student/page.tsx` |
 | Auth state: `onAuthStateChange`, `getAuthState`, `ready` | Session handling | `app/lib/pollar.tsx` |
 
 The wrapper is ported from [Susunaku](https://github.com/thesithunyein/susunaku), my earlier Pollar project, and adapted for Solana.
 
-| Integration issue | Resolution (checked against `@pollar/core` 0.11.5) |
+| Integration issue | Resolution (checked against `@pollar/core` types) |
 |---|---|
 | The Stellar wrapper used a constructor network option. | Enable Solana and wallet creation at login in the Pollar app; the constructor takes the publishable key. |
 | The port guessed the wallet chain from a string fragment. | Select the exact `SOLANA` wallet from `getWallets()`. |
 | The quote request omitted the chain and denomination. | Request a Solana off-ramp quote in crypto units and display the provider response. |
-| Pollar moved ramps to its v3 API (`SDK_RAMPS_MOVED_TO_V3`), which needs `@pollar/*` 0.12. | The panel detects this and shows a notice; moving to `quoteRamp` on SDK 0.12 is on the roadmap. |
+| Pollar moved ramps to its v3 API (`SDK_RAMPS_MOVED_TO_V3`), which needs `@pollar/*` 0.12. | Upgraded to `@pollar/core` 0.12.0: routes from `getRampRoutes("OFFRAMP")`, quotes from `quoteRamp`, shown leg by leg. |
 | Wallets and Solana were off by default in the dashboard. | Turned on Wallets, the Solana chain and Cash in/out for the app. |
 
 </details>
